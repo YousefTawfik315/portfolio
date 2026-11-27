@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pepper Medical Assistant Robot — Yousef Ahmed</title>
+    <meta name="description" content="Case study: a RAG-enhanced Pepper humanoid robot for hospital reception and supervised patient support. IEEE paper.">
+    <meta name="theme-color" content="#2f4a3d">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=202611270414">
+    <link rel="stylesheet" href="./css/project.css?v=202611270414">
+
+    <script>
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+</head>
+
+<body class="case-page">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
+    <nav class="nav" id="nav">
+        <a href="./index.html" class="brand">
+            <span class="brand-mark">YA</span>
+            <span class="brand-name">Yousef <b>Ahmed</b></span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#paper">Paper</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+            <a href="./index.html#projects" class="btn btn-dark btn-sm nav-cta"><i class="bi bi-arrow-left"></i> All Projects</a>
+            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+    <div class="container">
+        <a href="./index.html#projects" class="back-link reveal"><i class="bi bi-arrow-left"></i> Back to projects</a>
+
+        <div class="case-hero-grid">
+            <div>
+                <span class="eyebrow-pill reveal"><span class="pulse"></span> Graduation Project · IEEE Xplore</span>
+                <h1 class="case-title reveal">
+                    <span class="muted-ink">Pepper</span>
+                    <span>Medical</span>
+                    <span class="accent-ink">Assistant.</span>
+                </h1>
+                <p class="case-lede reveal">
+                    A RAG-enhanced humanoid robot for hospital reception and supervised patient support.
+                    We connected Pepper's legacy NAOqi / Python 2.7 platform to a modern Python 3 AI backend,
+                    so the robot listens, retrieves verified hospital data and answers in about two seconds.
+                </p>
+                <div class="hero-ctas reveal">
+                    <a href="https://ieeexplore.ieee.org/document/11765712" target="_blank" rel="noopener" class="btn btn-dark magnetic">Read on IEEE Xplore <i class="bi bi-arrow-up-right"></i></a>
+                    <a href="#paper" class="btn btn-ghost magnetic"><i class="bi bi-file-earmark-pdf"></i> View the Paper</a>
+                </div>
+            </div>
+
+            <div class="case-hero-visual reveal">
+                <div class="robot-card">
+                    <img src="./images/pepper/pepper-sensors.jpg" alt="Pepper robot sensor and component map">
+                    <span class="float-chip chip-a">Whisper STT</span>
+                    <span class="float-chip chip-b">FAISS RAG</span>
+                    <span class="float-chip chip-c">Gemini 2.5 Flash</span>
+                    <span class="float-chip chip-d">NAOqi</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meta strip -->
+        <div class="meta-strip reveal">
+            <div><small>Type</small><span>Graduation project · Research paper</span></div>
+            <div><small>Institution</small><span>College of AI, AASTMT</span></div>
+            <div><small>Team</small><span>7 authors</span></div>
+            <div><small>Platform</small><span>SoftBank Pepper humanoid</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= KPIs ================= -->
+<section class="container case-kpis">
+    <div class="kpi-tile dark reveal"><b><span class="counter" data-to="2.23" data-decimals="2" data-suffix=" s">0</span></b><span>Average AI response latency</span></div>
+    <div class="kpi-tile reveal"><b>~<span class="counter" data-to="0.5" data-decimals="1" data-suffix=" s">0</span></b><span>Speech transcription</span></div>
+    <div class="kpi-tile reveal"><b><span class="counter" data-to="9.97" data-decimals="2" data-suffix="%">0</span></b><span>Word error rate (Whisper)</span></div>
+    <div class="kpi-tile reveal"><b><span class="counter" data-to="100" data-suffix="%">0</span></b><span>API success in trials</span></div>
+    <div class="kpi-tile reveal"><b>&lt; 1 s</b><span>Emergency bypass</span></div>
+    <div class="kpi-tile reveal"><b><span class="counter" data-to="99.46" data-decimals="2" data-suffix="%">0</span></b><span>Offline-mode hard accuracy</span></div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">01 — The Problem</span>
+            <h2 class="section-title">Hospitals need help at the front desk, and <span class="accent-ink">Pepper couldn't keep up.</span></h2>
+            <p class="section-sub">An ageing population, staff shortages and infection-aware care are pushing hospitals toward assistive technology. A friendly humanoid is a natural fit for reception, but out of the box it can't run modern AI.</p>
+        </div>
+
+        <div class="problem-grid">
+            <div class="problem-card reveal">
+                <span class="p-num">01</span>
+                <i class="bi bi-cpu"></i>
+                <h4>Legacy platform</h4>
+                <p>Pepper runs NAOqi on Python 2.7, built for simple scripted interactions. Modern LLMs need far more flexibility and compute than the robot has on board.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">02</span>
+                <i class="bi bi-volume-up"></i>
+                <h4>Noisy environments</h4>
+                <p>Hospitals are loud, and Pepper's built-in recording has no advanced noise suppression, so speech recognition suffers.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">03</span>
+                <i class="bi bi-exclamation-diamond"></i>
+                <h4>Hallucination risk</h4>
+                <p>A generic chatbot can invent doctors, departments or visiting hours. In a hospital, a wrong answer isn't just unhelpful; it can be unsafe.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">04</span>
+                <i class="bi bi-shield-lock"></i>
+                <h4>Sensitive data</h4>
+                <p>Patient-related information must stay restricted, and clinical decisions must stay with humans, not the robot.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SOLUTION ================= -->
+<section id="solution" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">02 — The Solution</span>
+            <h2 class="section-title">Pepper is the body. <span class="accent-ink">The backend is the brain.</span></h2>
+            <p class="section-sub">An API-first, centralised "Brain" model: Pepper handles the human side (voice, gestures, tablet), while an external Python 3 server does the heavy lifting: speech-to-text, language understanding and knowledge retrieval.</p>
+        </div>
+
+        <div class="solution-grid">
+            <div class="feature-card big reveal">
+                <div class="feature-icon"><i class="bi bi-chat-square-text"></i></div>
+                <h4>Grounded hospital Q&amp;A</h4>
+                <p>Every answer about doctors, departments, branches or visiting hours is retrieved from a verified knowledge base before Gemini writes it, which cuts hallucination risk.</p>
+                <div class="tablet-mock">
+                    <div class="tm-status"><span class="pulse"></span> <span class="tm-cycle">Listening…</span></div>
+                    <div class="tm-buttons">
+                        <span><i class="bi bi-person-check"></i> Check-in</span>
+                        <span><i class="bi bi-question-circle"></i> FAQ</span>
+                        <span><i class="bi bi-heart-pulse"></i> Triage</span>
+                        <span><i class="bi bi-calendar-check"></i> Booking</span>
+                    </div>
+                    <small>Elder-friendly tablet UI: high contrast, large touch buttons</small>
+                </div>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="bi bi-signpost-split"></i></div>
+                <h4>Guided navigation</h4>
+                <p>Directs patients to the right department and branch.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="bi bi-calendar2-week"></i></div>
+                <h4>Appointment assistance</h4>
+                <p>Helps with doctor availability and booking-related questions.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="bi bi-activity"></i></div>
+                <h4>Rule-based triage routing</h4>
+                <p>Red-flag symptoms trigger an emergency bypass and staff alert in under a second. No diagnosis, always under human supervision.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><i class="bi bi-wifi-off"></i></div>
+                <h4>Offline mode</h4>
+                <p>Can swap cloud APIs for a local open-weight model via Ollama, for air-gapped resilience.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ARCHITECTURE ================= -->
+<section id="architecture" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">03 — System Architecture</span>
+            <h2 class="section-title">Three tiers, <span class="accent-ink">one unified system.</span></h2>
+            <p class="section-sub">A WebSocket bridge script acts as middleware between the legacy robot, the tablet and the modern backend, so Python 2.7 and Python 3 can work as one.</p>
+        </div>
+
+        <div class="arch reveal">
+            <!-- Tier 1 -->
+            <div class="tier">
+                <div class="tier-label"><span>Tier 1</span><b>Pepper Robot Layer</b><small>On-robot · NAOqi · Python 2.7</small></div>
+                <div class="tier-body">
+                    <div class="node"><i class="bi bi-robot"></i><span>NAOqi Framework</span></div>
+                    <div class="node"><i class="bi bi-mic"></i><span>4-mic array<br><small>16 kHz mono</small></span></div>
+                    <div class="node"><i class="bi bi-hand-index"></i><span>Gestures</span></div>
+                    <div class="node"><i class="bi bi-megaphone"></i><span>ALTextToSpeech</span></div>
+                </div>
+            </div>
+
+            <div class="tier-link"><span class="packet"></span><span class="packet p2"></span><small>Audio up · replies down · WebSocket bridge</small></div>
+
+            <!-- Tier 2 -->
+            <div class="tier brain">
+                <div class="tier-label"><span>Tier 2</span><b>Backend Server Layer</b><small>External machine · Python 3 · FastAPI</small></div>
+                <div class="tier-body">
+                    <div class="node"><i class="bi bi-soundwave"></i><span>Whisper STT</span></div>
+                    <div class="node"><i class="bi bi-search"></i><span>RAG · FAISS</span></div>
+                    <div class="node"><i class="bi bi-stars"></i><span>Gemini 2.5 Flash</span></div>
+                    <div class="node"><i class="bi bi-heart-pulse"></i><span>Triage logic</span></div>
+                    <div class="node"><i class="bi bi-database"></i><span>Database<br><small>SQLAlchemy</small></span></div>
+                    <div class="node"><i class="bi bi-arrow-left-right"></i><span>WebSocket bridge</span></div>
+                </div>
+            </div>
+
+            <div class="tier-link"><span class="packet"></span><span class="packet p2"></span><small>Status + answers to the tablet</small></div>
+
+            <!-- Tier 3 -->
+            <div class="tier">
+                <div class="tier-label"><span>Tier 3</span><b>User Interface Layer</b><small>Pepper's chest tablet</small></div>
+                <div class="tier-body">
+                    <div class="node"><i class="bi bi-tablet"></i><span>Tablet web app</span></div>
+                    <div class="node"><i class="bi bi-filetype-html"></i><span>HTML · CSS · JS</span></div>
+                    <div class="node"><i class="bi bi-hourglass-split"></i><span>Listening · Thinking · Ready</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PIPELINE ================= -->
+<section id="pipeline" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">04 — Interaction Pipeline</span>
+            <h2 class="section-title">From a spoken question to a grounded answer <span class="accent-ink">in ~2.3 s.</span></h2>
+            <p class="section-sub">What happens each time a patient talks to Pepper, end to end.</p>
+        </div>
+
+        <ol class="pipeline">
+            <li class="step reveal">
+                <span class="step-dot"><i class="bi bi-person-raised-hand"></i></span>
+                <div class="step-card">
+                    <small>Step 1 · Robot</small>
+                    <h4>Patient speaks</h4>
+                    <p>Pepper's head microphones record at 16 kHz mono, small enough for fast transfer. The tablet shows "Listening…".</p>
+                </div>
+            </li>
+            <li class="step reveal">
+                <span class="step-dot"><i class="bi bi-soundwave"></i></span>
+                <div class="step-card">
+                    <small>Step 2 · Backend · ~0.5 s</small>
+                    <h4>Whisper transcribes</h4>
+                    <p>Audio travels over the bridge to the backend, where it's denoised and transcribed with a 9.97% word error rate.</p>
+                </div>
+            </li>
+            <li class="step reveal emergency">
+                <span class="step-dot"><i class="bi bi-lightning-charge"></i></span>
+                <div class="step-card">
+                    <small>Step 3 · Safety gate · &lt; 1 s</small>
+                    <h4>Red-flag check</h4>
+                    <p>Rule-based symptom routing runs first. Urgent symptoms skip the LLM entirely: emergency bypass and staff alert. Non-urgent cases go to reception or the right department.</p>
+                </div>
+            </li>
+            <li class="step reveal">
+                <span class="step-dot"><i class="bi bi-grid-3x3-gap"></i></span>
+                <div class="step-card">
+                    <small>Step 4 · RAG</small>
+                    <h4>Embed &amp; retrieve</h4>
+                    <p>The query becomes a vector embedding and is matched by semantic search against the FAISS store of the hospital knowledge base.</p>
+                </div>
+            </li>
+            <li class="step reveal">
+                <span class="step-dot"><i class="bi bi-stars"></i></span>
+                <div class="step-card">
+                    <small>Step 5 · LLM · ~1.8 s</small>
+                    <h4>Gemini answers, grounded</h4>
+                    <p>Gemini 2.5 Flash writes the reply using only the retrieved facts. Unsupported questions trigger a refusal or staff escalation.</p>
+                </div>
+            </li>
+            <li class="step reveal">
+                <span class="step-dot"><i class="bi bi-megaphone"></i></span>
+                <div class="step-card">
+                    <small>Step 6 · Robot + tablet</small>
+                    <h4>Pepper responds</h4>
+                    <p>The answer is spoken through ALTextToSpeech and shown on the tablet, with UTF-8 encoding kept compatible with Python 2.7.</p>
+                </div>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<!-- ================= OFFLINE MODE ================= -->
+<section id="offline" class="section">
+    <div class="container offline-grid">
+        <div class="reveal">
+            <span class="eyebrow">05 — Offline Mode</span>
+            <h2 class="section-title">Still works when <span class="accent-ink">the cloud doesn't.</span></h2>
+            <p class="section-sub">When enabled, cloud LLM APIs are replaced by a locally hosted open-weight model through Ollama. Speech-to-text, FAISS retrieval and triage keep running on local components.</p>
+            <ul class="check-list">
+                <li><i class="bi bi-check2-circle"></i> <span><b>Intent pre-detection:</b> simple navigation or appointment requests are caught before the LLM is called.</span></li>
+                <li><i class="bi bi-check2-circle"></i> <span><b>Guarded agent loop:</b> fallbacks for narrated tool calls, raw JSON output and repeated tool-call loops.</span></li>
+                <li><i class="bi bi-check2-circle"></i> <span><b>Output sanitisation</b> before anything reaches Pepper.</span></li>
+                <li><i class="bi bi-check2-circle"></i> <span><b>Safety first:</b> the emergency bypass stays under 1 s, independent of LLM speed.</span></li>
+            </ul>
+        </div>
+
+        <div class="offline-panel reveal">
+            <div class="op-head"><i class="bi bi-wifi-off"></i> Offline evaluation</div>
+            <div class="op-ring">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <circle cx="60" cy="60" r="52" class="ring-bg"/>
+                    <circle cx="60" cy="60" r="52" class="ring-fg" style="--p:99.46"/>
+                </svg>
+                <div class="op-ring-label"><b>99.46%</b><small>hard accuracy</small></div>
+            </div>
+            <div class="op-stats">
+                <div><b>94.85%</b><small>Soft accuracy</small></div>
+                <div><b>17</b><small>Scenarios</small></div>
+                <div><b>194</b><small>Assertions</small></div>
+                <div><b>25.2 s</b><small>Mean LLM latency</small></div>
+                <div><b>34.3 s</b><small>P95 latency</small></div>
+                <div><b>67 min</b><small>Total test run</small></div>
+            </div>
+            <p class="op-note"><i class="bi bi-info-circle"></i> Local latency is too slow for fast reception dialogue, so offline mode is a resilience mode for non-urgent queries.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= KNOWLEDGE BASE ================= -->
+<section id="data" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">06 — Knowledge Base</span>
+            <h2 class="section-title">Four structured datasets, <span class="accent-ink">one source of truth.</span></h2>
+            <p class="section-sub">Branches, Doctors, Departments and Contacts, covering hospitals across Alexandria, Cairo and Giza.</p>
+        </div>
+
+        <div class="kb-grid">
+            <div class="kb-stats">
+                <div class="kb-stat reveal"><b><span class="counter" data-to="8">0</span></b><span>Medical branches</span></div>
+                <div class="kb-stat reveal"><b><span class="counter" data-to="70">0</span></b><span>Doctors &amp; specialists</span></div>
+                <div class="kb-stat reveal"><b><span class="counter" data-to="16">0</span></b><span>Departments</span></div>
+                <div class="kb-stat reveal"><b><span class="counter" data-to="4">0</span></b><span>Structured datasets</span></div>
+
+                <div class="rbac reveal">
+                    <h5><i class="bi bi-shield-check"></i> Role-based access control</h5>
+                    <div class="rbac-row"><span class="rbac-tag open">Visible service layer</span><small>Doctor directory and department details, used by RAG</small></div>
+                    <div class="rbac-row"><span class="rbac-tag locked">Internal operational layer</span><small>Patient handling, rooms, emergency logs, restricted</small></div>
+                </div>
+            </div>
+
+            <div class="chart-card reveal">
+                <div class="chart-head"><h5>Doctors per specialty</h5><small>Top 10 departments in the knowledge base</small></div>
+                <div class="hbars" id="specialtyChart">
+                    <div class="hbar"><span>Cardiology</span><i style="--v:10"></i><b>10</b></div>
+                    <div class="hbar"><span>Dermatology</span><i style="--v:8"></i><b>8</b></div>
+                    <div class="hbar"><span>Dentistry</span><i style="--v:7"></i><b>7</b></div>
+                    <div class="hbar"><span>Pulmonology</span><i style="--v:4"></i><b>4</b></div>
+                    <div class="hbar"><span>ENT</span><i style="--v:3"></i><b>3</b></div>
+                    <div class="hbar"><span>Obstetrics</span><i style="--v:3"></i><b>3</b></div>
+                    <div class="hbar"><span>Neurology</span><i style="--v:3"></i><b>3</b></div>
+                    <div class="hbar"><span>Pediatrics</span><i style="--v:3"></i><b>3</b></div>
+                    <div class="hbar"><span>Trauma</span><i style="--v:2"></i><b>2</b></div>
+                    <div class="hbar"><span>General Surgery</span><i style="--v:1"></i><b>1</b></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">07 — Results</span>
+            <h2 class="section-title">Measured, <span class="accent-ink">not just demoed.</span></h2>
+            <p class="section-sub">Evaluated on scripted hospital-service scenarios across five components.</p>
+        </div>
+
+        <div class="results-grid">
+            <div class="chart-card reveal">
+                <div class="chart-head"><h5>Speech recognition: word error rate</h5><small>Lower is better</small></div>
+                <div class="vbars">
+                    <div class="vbar best"><b>9.97%</b><i style="--v:9.97"></i><span>Whisper-base-FT<br><small>Our system</small></span></div>
+                    <div class="vbar"><b>23.1%</b><i style="--v:23.1"></i><span>BERT-FT</span></div>
+                    <div class="vbar"><b>32.8%</b><i style="--v:32.8"></i><span>Wav2Vec2-base</span></div>
+                </div>
+                <p class="chart-note">An indicative comparison: ASR results depend on dataset, speakers, noise and microphones.</p>
+            </div>
+
+            <div class="results-table reveal">
+                <div class="rt-row rt-head"><span>Component</span><span>Result</span><span>Failure handling</span></div>
+                <div class="rt-row"><span>Speech recognition</span><b>9.97% WER</b><span>Repeat input or staff fallback</span></div>
+                <div class="rt-row"><span>Online pipeline</span><b>2.3–2.5 s</b><span>API retry or fallback response</span></div>
+                <div class="rt-row"><span>RAG grounding</span><b>Faithfulness check</b><span>Refusal or staff escalation</span></div>
+                <div class="rt-row"><span>Symptom routing</span><b>&lt; 1 s bypass</b><span>Staff alert for red flags</span></div>
+                <div class="rt-row"><span>Offline mode</span><b>99.46% hard acc.</b><span>Guarded local-agent fallback</span></div>
+            </div>
+        </div>
+
+        <!-- Limitations / future -->
+        <div class="lf-grid">
+            <div class="lf-card reveal">
+                <h4><i class="bi bi-flag"></i> Honest limitations</h4>
+                <ul>
+                    <li>A supervised reception-support prototype, not a validated clinical triage system</li>
+                    <li>No formal SUS / NASA-TLX user study yet</li>
+                    <li>Symptom-routing rules still need clinician review</li>
+                    <li>Online mode depends on cloud APIs</li>
+                    <li>Production needs HTTPS/TLS, authentication, consent handling and audit logging</li>
+                </ul>
+            </div>
+            <div class="lf-card dark reveal">
+                <h4><i class="bi bi-rocket-takeoff"></i> What's next</h4>
+                <ul>
+                    <li>Integration with hospital information systems</li>
+                    <li>Live doctor availability and appointment scheduling</li>
+                    <li>Stronger RAG faithfulness and hallucination testing</li>
+                    <li>Multilingual interaction continuity</li>
+                    <li>Clinically supervised studies with real or simulated patients</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tech-row reveal">
+            <span class="tech-label">Built with</span>
+            <div class="tags big"><span>Python 3</span><span>Python 2.7</span><span>NAOqi</span><span>FastAPI</span><span>Flask</span><span>Whisper</span><span>FAISS</span><span>Gemini 2.5 Flash</span><span>Ollama</span><span>SQLAlchemy</span><span>WebSockets</span><span>HTML / CSS / JS</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PAPER ================= -->
+<section id="paper" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">08 — Publication</span>
+            <h2 class="section-title">Published on <span class="accent-ink">IEEE Xplore.</span></h2>
+        </div>
+
+        <div class="paper-grid">
+            <div class="paper-info reveal">
+                <span class="paper-badge"><i class="bi bi-journal-check"></i> IEEE</span>
+                <h3>A RAG-Enhanced Pepper Humanoid Robot for Hospital Reception and Supervised Patient Support</h3>
+                <p class="paper-authors">
+                    A. M. Elshaer · Aly Lotfy · Abdelrahman Karam · Amr Emara · Amira El-Sayed ·
+                    Mohammed Amr El Maghwary · <mark>Youssef Ahmed Tawfik</mark>
+                </p>
+                <p class="paper-aff">College of Artificial Intelligence, AASTMT, Alexandria, Egypt</p>
+                <div class="paper-keywords tags">
+                    <span>Socially Assistive Robots</span><span>Human–Robot Interaction</span><span>LLMs</span><span>RAG</span><span>Medical Robotics</span>
+                </div>
+                <div class="paper-actions">
+                    <a href="https://ieeexplore.ieee.org/document/11765712" target="_blank" rel="noopener" class="btn btn-dark magnetic">Open on IEEE Xplore <i class="bi bi-arrow-up-right"></i></a>
+                    <a href="./papers/pepper-ieee-paper.pdf" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><i class="bi bi-box-arrow-up-right"></i> Open PDF</a>
+                    <a href="./papers/pepper-ieee-paper.pdf" download class="btn btn-ghost magnetic"><i class="bi bi-download"></i> Download</a>
+                </div>
+            </div>
+
+            <div class="paper-viewer reveal">
+                <div class="frame-bar"><i></i><i></i><i></i><span>pepper-ieee-paper.pdf</span></div>
+                <object data="./papers/pepper-ieee-paper.pdf#view=FitH" type="application/pdf" class="pdf-frame" aria-label="Research paper PDF">
+                    <div class="pdf-fallback">
+                        <i class="bi bi-file-earmark-pdf"></i>
+                        <p>Your browser can't show the PDF here.</p>
+                        <a href="./papers/pepper-ieee-paper.pdf" target="_blank" rel="noopener" class="btn btn-dark btn-sm">Open the paper</a>
+                    </div>
+                </object>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section class="section next-section">
+    <div class="container next-pair">
+        <a href="./index.html#projects" class="next-card light reveal">
+            <span class="eyebrow">Keep exploring</span>
+            <h2>All projects</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-left"></i></span>
+        </a>
+        <a href="./smart-sales-assistant.html" class="next-card reveal">
+            <span class="eyebrow light">Next project</span>
+            <h2>Smart Sales Assistant</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-right"></i></span>
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a href="./index.html" class="brand"><span class="brand-mark">YA</span><span class="brand-name">Yousef <b>Ahmed</b></span></a>
+        <p>AI Engineer · Machine Learning · Computer Vision · NLP</p>
+        <small>© <span id="year">2026</span> Yousef Ahmed. All rights reserved.</small>
+    </div>
+</footer>
+
+<button class="fab-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="./js/script.js?v=202611270414"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sales Assistant — Yousef Ahmed</title>
+    <meta name="description" content="Case study: a bilingual Arabic/English AI sales agent with LLM function calling, grounded product answers and safeguards enforced in code.">
+    <meta name="theme-color" content="#2f4a3d">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=202611270414">
+    <link rel="stylesheet" href="./css/project.css?v=202611270414">
+
+    <script>
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+</head>
+
+<body class="case-page">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
+    <nav class="nav" id="nav">
+        <a href="./index.html" class="brand">
+            <span class="brand-mark">YA</span>
+            <span class="brand-name">Yousef <b>Ahmed</b></span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="#results">Results</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+            <a href="./index.html#projects" class="btn btn-dark btn-sm nav-cta"><i class="bi bi-arrow-left"></i> All Projects</a>
+            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+    <div class="container">
+        <a href="./index.html#projects" class="back-link reveal"><i class="bi bi-arrow-left"></i> Back to projects</a>
+
+        <div class="case-hero-grid">
+            <div>
+                <span class="eyebrow-pill reveal"><span class="pulse"></span> Bilingual AI Sales Agent · In Production</span>
+                <h1 class="case-title reveal">
+                    <span class="muted-ink">Smart</span>
+                    <span>Sales</span>
+                    <span class="accent-ink">Assistant.</span>
+                </h1>
+                <p class="case-lede reveal">
+                    An AI sales agent that chats in Arabic, including Egyptian dialect, and English. It finds products by
+                    name, symptom, typo or barcode, shows images and descriptions, and takes orders from cart to
+                    confirmation. Every fact comes from the database.
+                </p>
+                <div class="hero-ctas reveal">
+                    <a href="#demo" class="btn btn-dark magnetic"><i class="bi bi-play-fill"></i> Watch the Demo</a>
+                    <a href="#solution" class="btn btn-ghost magnetic"><i class="bi bi-diagram-3"></i> See the Architecture</a>
+                </div>
+            </div>
+
+            <div class="case-hero-visual reveal">
+                <div class="mi-hero-card">
+                    <div class="frame-bar"><i></i><i></i><i></i><span>smart-sales-assistant</span></div>
+                    <div class="frame-body video-preview sa-hero-video" role="img" aria-label="Smart Sales Assistant demo">
+                        <video src="./Media1.mp4" muted loop playsinline preload="metadata"></video>
+                    </div>
+                    <span class="float-chip chip-a">Function Calling</span>
+                    <span class="float-chip chip-b">FAISS</span>
+                    <span class="float-chip chip-c" dir="rtl" lang="ar">عربي · English</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="meta-strip reveal">
+            <div><small>Type</small><span>LLM agent · Function calling</span></div>
+            <div><small>Context</small><span>Internship · Akhnaton, Digital Transformation</span></div>
+            <div><small>Languages</small><span>Arabic (incl. Egyptian) · English</span></div>
+            <div><small>Status</small><span>Production-ready</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">01 — The Problem</span>
+            <h2 class="section-title">Selling 1,145 products <span class="accent-ink">by memory and phone.</span></h2>
+            <p class="section-sub">The sales team handled a large, bilingual catalogue with no smart search and no product content at hand, and orders arrived by phone and WhatsApp.</p>
+        </div>
+
+        <div class="problem-grid five">
+            <div class="problem-card reveal">
+                <span class="p-num">01</span>
+                <i class="bi bi-search"></i>
+                <h4>Manual search</h4>
+                <p>1,145 products had to be searched manually.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">02</span>
+                <i class="bi bi-translate"></i>
+                <h4>Two languages, missed results</h4>
+                <p>Arabic and English product names caused missed results.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">03</span>
+                <i class="bi bi-image"></i>
+                <h4>No product content</h4>
+                <p>No product images or descriptions were available during sales.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">04</span>
+                <i class="bi bi-collection"></i>
+                <h4>Unclear ranges</h4>
+                <p>Products were hard to place across ranges: Pharma, Limitless and Cosmetics.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">05</span>
+                <i class="bi bi-whatsapp"></i>
+                <h4>Slow orders</h4>
+                <p>Phone and WhatsApp orders were slow and error-prone.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SOLUTION & ARCHITECTURE ================= -->
+<section id="solution" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">02 — Solution &amp; Architecture</span>
+            <h2 class="section-title">An agent that picks the right tool, <span class="accent-ink">and never makes things up.</span></h2>
+        </div>
+
+        <div class="agent-arch reveal">
+            <!-- Stage 1 -->
+            <div class="aa-stage">
+                <div class="aa-label"><span>1</span> Data pipeline</div>
+                <div class="aa-row">
+                    <div class="aa-box sand">
+                        <i class="bi bi-globe2"></i>
+                        <b>Web scraping</b><small>Images, descriptions, GTIN</small>
+                    </div>
+                    <div class="aa-arrow"><span class="fa-dot"></span></div>
+                    <div class="aa-box sand">
+                        <i class="bi bi-upc"></i>
+                        <b>SKU matching</b><small>Exact 1:1 by item code</small>
+                    </div>
+                    <div class="aa-arrow"><span class="fa-dot"></span></div>
+                    <div class="aa-box mint">
+                        <i class="bi bi-database"></i>
+                        <b>Product catalogue</b><small>SQLite · PostgreSQL-ready</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aa-down"><span></span></div>
+
+            <!-- Stage 2 -->
+            <div class="aa-stage">
+                <div class="aa-label"><span>2</span> Sales agent</div>
+                <div class="aa-center">
+                    <div class="aa-box agent">
+                        <i class="bi bi-stars"></i>
+                        <b>Sales agent</b><small>The LLM chooses a tool</small>
+                    </div>
+                </div>
+                <div class="aa-down short"><span></span></div>
+                <div class="aa-tools">
+                    <div class="aa-tool"><code>search_products</code><small>Bilingual, typo-tolerant</small></div>
+                    <div class="aa-tool"><code>browse_category</code><small>List a range</small></div>
+                    <div class="aa-tool"><code>get_item_by_code</code><small>Code or GTIN barcode</small></div>
+                    <div class="aa-tool amber"><code>semantic_search</code><small>FAISS embeddings</small></div>
+                    <div class="aa-tool lime"><code>cart &amp; order</code><small>Add, adjust, confirm</small></div>
+                </div>
+                <div class="aa-down short"><span></span></div>
+                <div class="aa-center">
+                    <div class="aa-box guard">
+                        <i class="bi bi-shield-lock"></i>
+                        <b>Safeguards <em>(enforced in code)</em></b>
+                        <div class="guard-pills"><span>Range lock</span><span>Consent before other ranges</span><span>No invented prices or products</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="aa-down"><span></span></div>
+
+            <!-- Stage 3 -->
+            <div class="aa-stage">
+                <div class="aa-label"><span>3</span> Response</div>
+                <div class="aa-center">
+                    <div class="aa-box answer">
+                        <i class="bi bi-patch-check"></i>
+                        <b>Grounded answer</b><small>Every fact comes from the database</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <p class="arch-caption reveal">
+            An AI sales agent that chats in Arabic (including Egyptian dialect) and English. It finds products by name,
+            symptom, typo or barcode, shows images and descriptions, and takes orders from cart to confirmation.
+            Every fact comes from the database, and <b>business rules are enforced in code, not just in the prompt</b>.
+        </p>
+    </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section id="demo" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">03 — Demo</span>
+            <h2 class="section-title">Real conversations, <span class="accent-ink">real results.</span></h2>
+            <p class="section-sub">Four moments that show what the agent handles: dialect, typos, business rules and full orders.</p>
+        </div>
+
+        <div class="demo-video reveal">
+            <div class="live-frame">
+                <div class="frame-bar"><i></i><i></i><i></i><span>Full walkthrough</span></div>
+                <div class="frame-body video-preview" role="img" aria-label="Smart Sales Assistant full demo">
+                    <video src="./Media1.mp4" muted loop playsinline preload="metadata"></video>
+                </div>
+            </div>
+        </div>
+
+        <div class="shot-grid">
+            <figure class="shot reveal">
+                <div class="shot-media" data-img="./images/sales/arabic-symptom-search.png">
+                    <div class="shot-fallback">
+                        <span class="bubble user" dir="rtl" lang="ar">عندي برد وكحة</span>
+                        <span class="bubble bot" dir="rtl" lang="ar"><i class="bi bi-capsule"></i> دي أنسب منتجات للبرد والكحة، مع الصور والتفاصيل</span>
+                    </div>
+                </div>
+                <figcaption>
+                    <span class="shot-tag"><i class="bi bi-translate"></i> Arabic symptom search</span>
+                    <p><span dir="rtl" lang="ar">"عندي برد وكحة"</span> ("I have a cold and a cough") finds the right cough products, with images.</p>
+                </figcaption>
+            </figure>
+            <figure class="shot reveal">
+                <div class="shot-media" data-img="./images/sales/typo-search.png">
+                    <div class="shot-fallback">
+                        <span class="bubble user">sensodine</span>
+                        <span class="bubble bot"><i class="bi bi-magic"></i> Did you mean <b>Sensodyne</b>?</span>
+                    </div>
+                </div>
+                <figcaption>
+                    <span class="shot-tag"><i class="bi bi-spellcheck"></i> Typo search</span>
+                    <p>"sensodine" is corrected to Sensodyne.</p>
+                </figcaption>
+            </figure>
+            <figure class="shot reveal">
+                <div class="shot-media" data-img="./images/sales/consent-question.png">
+                    <div class="shot-fallback">
+                        <span class="bubble user">Show me a sunscreen</span>
+                        <span class="bubble bot"><i class="bi bi-shield-check"></i> That's outside your chosen range. Should I show other ranges?</span>
+                    </div>
+                </div>
+                <figcaption>
+                    <span class="shot-tag"><i class="bi bi-shield-lock"></i> Consent question</span>
+                    <p>When a product isn't in the chosen range, the assistant asks before showing other ranges.</p>
+                </figcaption>
+            </figure>
+            <figure class="shot reveal">
+                <div class="shot-media" data-img="./images/sales/cart-order.png">
+                    <div class="shot-fallback">
+                        <span class="bubble user">Add 2 more and confirm</span>
+                        <span class="bubble bot"><i class="bi bi-bag-check"></i> Order confirmed: order number issued</span>
+                    </div>
+                </div>
+                <figcaption>
+                    <span class="shot-tag"><i class="bi bi-cart-check"></i> Cart + order</span>
+                    <p>Add, adjust and confirm, and an order number is issued.</p>
+                </figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">04 — Results</span>
+            <h2 class="section-title">Tested hard <span class="accent-ink">before it shipped.</span></h2>
+        </div>
+
+        <div class="sa-results">
+            <div class="acc-card reveal">
+                <small>Search accuracy</small>
+                <div class="acc-compare">
+                    <div class="acc-col before">
+                        <div class="acc-bar"><i style="--v:68"></i></div>
+                        <b><span class="counter" data-to="68" data-suffix="%">0</span></b>
+                        <span>Before</span>
+                    </div>
+                    <i class="bi bi-arrow-right acc-arrow"></i>
+                    <div class="acc-col after">
+                        <div class="acc-bar"><i style="--v:100"></i></div>
+                        <b><span class="counter" data-to="100" data-suffix="%">0</span></b>
+                        <span>After</span>
+                    </div>
+                </div>
+                <p>On a 52-case evaluation set covering Arabic, English, typos and symptoms.</p>
+            </div>
+
+            <div class="sa-stats">
+                <div class="kpi-tile dark reveal"><b><span class="counter" data-to="258">0</span></b><span>Automated tests: search, cart, orders, safeguards and the API</span></div>
+                <div class="kpi-tile reveal"><b><span class="counter" data-to="8">0</span> bugs</b><span>Found and fixed by real-model end-to-end testing before release</span></div>
+                <div class="kpi-tile reveal"><b><span class="counter" data-to="1145">0</span></b><span>Products searchable in Arabic and English, with typo tolerance</span></div>
+                <div class="kpi-tile reveal"><b><i class="bi bi-shield-check"></i> Closed</b><span>A loophole where the AI could bypass the range rule</span></div>
+            </div>
+        </div>
+
+        <div class="prod-ready reveal">
+            <h4><i class="bi bi-rocket-takeoff"></i> Production-ready</h4>
+            <div class="pr-items">
+                <span><i class="bi bi-save"></i> Saved sessions &amp; orders</span>
+                <span><i class="bi bi-speedometer"></i> Rate limiting</span>
+                <span><i class="bi bi-chat-square-dots"></i> Safe error messages</span>
+                <span><i class="bi bi-journal-code"></i> Structured logs</span>
+            </div>
+        </div>
+
+        <div class="tech-row reveal">
+            <span class="tech-label">Built with</span>
+            <div class="tags big"><span>Python</span><span>FastAPI</span><span>LLM function calling</span><span>FAISS</span><span>SQLite / PostgreSQL</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section class="section next-section">
+    <div class="container next-pair">
+        <a href="./pepper.html" class="next-card light reveal">
+            <span class="eyebrow">Previous project</span>
+            <h2>Pepper Robot</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-left"></i></span>
+        </a>
+        <a href="./audio-intelligence.html" class="next-card reveal">
+            <span class="eyebrow light">Next project</span>
+            <h2>Audio Intelligence</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-right"></i></span>
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a href="./index.html" class="brand"><span class="brand-mark">YA</span><span class="brand-name">Yousef <b>Ahmed</b></span></a>
+        <p>AI Engineer · Machine Learning · Computer Vision · NLP</p>
+        <small>© <span id="year">2026</span> Yousef Ahmed. All rights reserved.</small>
+    </div>
+</footer>
+
+<button class="fab-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Video modal -->
+<div class="modal" id="videoModal" aria-hidden="true">
+    <button class="modal-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div class="modal-inner"><video id="demoVideo" controls playsinline preload="metadata"></video></div>
+</div>
+
+<!-- Screenshot lightbox -->
+<div class="modal" id="certModal" aria-hidden="true">
+    <button class="modal-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div class="modal-inner"><img id="certModalImg" src="" alt="Screenshot preview"></div>
+</div>
+
+<script src="./js/script.js?v=202611270414"></script>
+</body>
+</html>

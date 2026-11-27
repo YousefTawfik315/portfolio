@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market Intelligence Dashboard — Yousef Ahmed</title>
+    <meta name="description" content="Case study: a full-stack retail market intelligence dashboard that replaced manual Excel analysis of Nielsen retail audit data.">
+    <meta name="theme-color" content="#2f4a3d">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=202611270414">
+    <link rel="stylesheet" href="./css/project.css?v=202611270414">
+
+    <script>
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+</head>
+
+<body class="case-page">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
+    <nav class="nav" id="nav">
+        <a href="./index.html" class="brand">
+            <span class="brand-mark">YA</span>
+            <span class="brand-name">Yousef <b>Ahmed</b></span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="#results">Results</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+            <a href="./index.html#projects" class="btn btn-dark btn-sm nav-cta"><i class="bi bi-arrow-left"></i> All Projects</a>
+            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+    <div class="container">
+        <a href="./index.html#projects" class="back-link reveal"><i class="bi bi-arrow-left"></i> Back to projects</a>
+
+        <div class="case-hero-grid">
+            <div>
+                <span class="eyebrow-pill reveal"><span class="pulse"></span> Full-Stack Data Analytics · In Production</span>
+                <h1 class="case-title reveal">
+                    <span class="muted-ink">Market</span>
+                    <span>Intelligence</span>
+                    <span class="accent-ink">Dashboard.</span>
+                </h1>
+                <p class="case-lede reveal">
+                    Retail audit data arrived as raw Nielsen exports, and every question meant another round of
+                    Excel pivot tables. I built a web platform that turns 84,000+ rows into instant brand, channel,
+                    region and SKU insights. Pick a category and a period, and everything updates in one click.
+                </p>
+                <div class="hero-ctas reveal">
+                    <a href="https://lumina-market-intelligence-backend.vercel.app/" target="_blank" rel="noopener" class="btn btn-dark magnetic">Open Live Demo <i class="bi bi-arrow-up-right"></i></a>
+                    <a href="#demo" class="btn btn-ghost magnetic"><i class="bi bi-display"></i> Preview Here</a>
+                </div>
+            </div>
+
+            <div class="case-hero-visual reveal">
+                <div class="mi-hero-card">
+                    <div class="frame-bar"><i></i><i></i><i></i><span>market-intelligence</span></div>
+                    <div class="mi-hero-body">
+                        <div class="mock-kpis">
+                            <div><small>Rows</small><b>84K+</b></div>
+                            <div><small>Categories</small><b>14</b></div>
+                            <div><small>Markets</small><b>17</b></div>
+                        </div>
+                        <div class="mock-bars">
+                            <span style="--h:42%"></span><span style="--h:65%"></span><span style="--h:51%"></span>
+                            <span style="--h:78%"></span><span style="--h:60%"></span><span style="--h:88%"></span>
+                            <span style="--h:72%"></span><span style="--h:95%"></span>
+                        </div>
+                        <div class="mi-trend">
+                            <svg viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true">
+                                <path class="trend-line" d="M0,58 C30,52 45,40 70,44 C95,48 110,30 140,28 C170,26 185,36 210,22 C235,10 260,16 300,6"/>
+                            </svg>
+                            <span class="trend-badge"><i class="bi bi-graph-up-arrow"></i> YoY auto-calculated</span>
+                        </div>
+                    </div>
+                    <span class="float-chip chip-a">FastAPI</span>
+                    <span class="float-chip chip-b">Pandas</span>
+                    <span class="float-chip chip-c">Chart.js</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="meta-strip reveal">
+            <div><small>Type</small><span>Full-stack analytics platform</span></div>
+            <div><small>Context</small><span>Internship · Akhnaton, Digital Transformation</span></div>
+            <div><small>Domain</small><span>Cosmetics retail audit</span></div>
+            <div><small>Status</small><span>Deployed in production</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">01 — The Problem</span>
+            <h2 class="section-title">Great data, <span class="accent-ink">painfully slow answers.</span></h2>
+            <p class="section-sub">The company buys Nielsen retail audit data to track the skincare market, but turning those raw exports into decisions took hours of manual work every time.</p>
+        </div>
+
+        <div class="problem-grid five">
+            <div class="problem-card reveal">
+                <span class="p-num">01</span>
+                <i class="bi bi-file-earmark-spreadsheet"></i>
+                <h4>Raw data only</h4>
+                <p>Nielsen delivers raw retail audit exports with no ready-made view of the market.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">02</span>
+                <i class="bi bi-funnel"></i>
+                <h4>Manual filtering</h4>
+                <p>Checking brand, owner or SKU performance meant filtering spreadsheets by hand.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">03</span>
+                <i class="bi bi-calculator"></i>
+                <h4>Manual YoY growth</h4>
+                <p>Year-over-year growth was calculated manually, again and again.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">04</span>
+                <i class="bi bi-grid-1x2"></i>
+                <h4>No central dashboard</h4>
+                <p>No single place to see the market, so every analysis started from zero.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">05</span>
+                <i class="bi bi-hourglass-split"></i>
+                <h4>Slow insights</h4>
+                <p>Time-consuming, repetitive and error-prone, so decisions waited on spreadsheets.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SOLUTION & ARCHITECTURE ================= -->
+<section id="solution" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">02 — Solution &amp; Architecture</span>
+            <h2 class="section-title">Four shifts that replaced <span class="accent-ink">the spreadsheet.</span></h2>
+            <p class="section-sub">Instead of patching the Excel workflow, I rebuilt it as a web platform where the data processing, the calculations and the views all happen automatically.</p>
+        </div>
+
+        <div class="shift-grid">
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-file-earmark-excel"></i> Manual Excel pivot tables</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-bar-chart-line"></i></div>
+                <h4>An interactive web dashboard</h4>
+                <p>Six focused views for the whole team, in any browser, with nothing to rebuild.</p>
+            </article>
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-calculator"></i> Manual filtering &amp; YoY maths</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-gear-wide-connected"></i></div>
+                <h4>Automatic filters, KPIs &amp; growth</h4>
+                <p>Year-over-year growth and every KPI are calculated on the fly for whatever you select.</p>
+            </article>
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-funnel"></i> A different analysis per category</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-diagram-3"></i></div>
+                <h4>Adapts to every category</h4>
+                <p>An adaptive segmentation algorithm finds each product line's meaningful sub-segments by itself.</p>
+            </article>
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-clock-history"></i> Slow, repetitive, error-prone</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-lightning-charge"></i></div>
+                <h4>Fast, consistent insights</h4>
+                <p>The same logic every time, so answers arrive in a click instead of an afternoon.</p>
+            </article>
+        </div>
+
+        <!-- Architecture -->
+        <div class="sub-head reveal">
+            <h3>How it's built</h3>
+            <span class="line-fill"></span>
+        </div>
+
+        <div class="flow-arch reveal">
+            <div class="fa-node">
+                <span class="fa-icon"><i class="bi bi-file-earmark-spreadsheet"></i></span>
+                <small>Source</small>
+                <h5>Nielsen retail audit</h5>
+                <p>84K+ rows · multi-year · 14 categories · 17 markets</p>
+            </div>
+            <div class="fa-link"><span class="fa-dot"></span></div>
+            <div class="fa-node">
+                <span class="fa-icon"><i class="bi bi-table"></i></span>
+                <small>Processing</small>
+                <h5>Pandas pipeline</h5>
+                <p>Cleaning and aggregation by owner, brand, SKU, channel and region</p>
+            </div>
+            <div class="fa-link"><span class="fa-dot"></span></div>
+            <div class="fa-node core">
+                <span class="fa-icon"><i class="bi bi-diagram-3"></i></span>
+                <small>Core logic</small>
+                <h5>Adaptive segmentation</h5>
+                <p>Sub-category splits detected from the data, with no hardcoded rules</p>
+            </div>
+            <div class="fa-link"><span class="fa-dot"></span></div>
+            <div class="fa-node">
+                <span class="fa-icon"><i class="bi bi-hdd-network"></i></span>
+                <small>API</small>
+                <h5>FastAPI backend</h5>
+                <p>10+ REST endpoints with automated YoY growth</p>
+            </div>
+            <div class="fa-link"><span class="fa-dot"></span></div>
+            <div class="fa-node">
+                <span class="fa-icon"><i class="bi bi-window-sidebar"></i></span>
+                <small>Frontend</small>
+                <h5>Interactive dashboard</h5>
+                <p>6 pages · JavaScript + Chart.js · global filters</p>
+            </div>
+        </div>
+
+        <div class="arch-extras">
+            <div class="seg-showcase reveal">
+                <div>
+                    <h4><i class="bi bi-stars"></i> The key idea: adaptive segmentation</h4>
+                    <p>Every product category splits differently. Rather than hardcoding those rules, the algorithm detects the meaningful sub-segments for each product line from the data itself, so a brand-new category works with zero code changes.</p>
+                </div>
+                <div class="seg-demo">
+                    <div class="seg-root">Any category</div>
+                    <div class="seg-lines"><span></span><span></span><span></span></div>
+                    <div class="seg-kids"><span>Segment A</span><span>Segment B</span><span>Segment C</span></div>
+                    <small>Splits detected automatically</small>
+                </div>
+            </div>
+            <div class="filter-showcase reveal">
+                <h4><i class="bi bi-sliders"></i> One filter drives everything</h4>
+                <div class="fs-row"><small>Category</small><span class="fs-select">All Purpose Cream <i class="bi bi-chevron-down"></i></span></div>
+                <div class="fs-row"><small>Period</small>
+                    <div class="fs-periods"><span>Apr-24</span><span>Apr-25</span><span class="on">Apr-26</span><span>3-Yr Total</span></div>
+                </div>
+                <p>Pick once, and all six pages update together.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section id="demo" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">03 — Live Demo</span>
+            <h2 class="section-title">See it <span class="accent-ink">in action.</span></h2>
+            <p class="section-sub">This is the real dashboard running live. Choose a view to preview it here, then step inside to explore every filter.</p>
+        </div>
+
+        <div class="demo-layout">
+            <aside class="demo-side reveal">
+                <div class="demo-views" role="tablist" aria-label="Dashboard pages">
+                    <button class="demo-view live-tab active" data-page="overview.html">
+                        <i class="bi bi-speedometer2"></i>
+                        <span><b>Overview</b><small>The market at a glance for the selected category and period</small></span>
+                    </button>
+                    <button class="demo-view live-tab" data-page="brand-owners.html">
+                        <i class="bi bi-buildings"></i>
+                        <span><b>Brand Owners</b><small>Which companies lead the category, ranked by value share</small></span>
+                    </button>
+                    <button class="demo-view live-tab" data-page="brand-level.html">
+                        <i class="bi bi-tags"></i>
+                        <span><b>Brand Level</b><small>Performance and growth brand by brand</small></span>
+                    </button>
+                    <button class="demo-view live-tab" data-page="skus.html">
+                        <i class="bi bi-upc-scan"></i>
+                        <span><b>SKUs</b><small>Drill down to individual products</small></span>
+                    </button>
+                    <button class="demo-view live-tab" data-page="channels.html">
+                        <i class="bi bi-shop"></i>
+                        <span><b>Channels</b><small>How sales split across retail channels</small></span>
+                    </button>
+                    <button class="demo-view live-tab" data-page="regions.html">
+                        <i class="bi bi-geo-alt"></i>
+                        <span><b>Regions</b><small>Regional performance across markets</small></span>
+                    </button>
+                </div>
+
+                <div class="data-notice">
+                    <div class="dn-icon"><i class="bi bi-shield-lock"></i></div>
+                    <div>
+                        <h5>About the data</h5>
+                        <p>The client's retail audit data is licensed and confidential, so this demo runs on a <b>representative sample dataset</b>. Brands and figures are illustrative. The features, logic and architecture match the production system.</p>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="demo-stage reveal">
+                <div class="live-frame">
+                    <div class="frame-bar">
+                        <i></i><i></i><i></i>
+                        <span class="live-url"><i class="bi bi-lock-fill"></i> lumina-market-intelligence…/<b id="liveUrlPage">overview.html</b></span>
+                        <span class="live-badge"><span class="pulse"></span> LIVE</span>
+                    </div>
+                    <a class="live-viewport" id="liveViewport" href="https://lumina-market-intelligence-backend.vercel.app/overview.html" target="_blank" rel="noopener" aria-label="Open the live demo in a new tab">
+                        <div class="live-loading"><span class="spinner"></span> Loading live dashboard…</div>
+                        <iframe id="liveFrame" title="Market Intelligence Dashboard live preview" loading="lazy" tabindex="-1"
+                                data-base="https://lumina-market-intelligence-backend.vercel.app/"
+                                data-src="https://lumina-market-intelligence-backend.vercel.app/overview.html"></iframe>
+                        <div class="live-overlay">
+                            <span class="live-enter"><i class="bi bi-box-arrow-in-up-right"></i> Enter live demo</span>
+                        </div>
+                    </a>
+                </div>
+                <div class="demo-cta">
+                    <p><i class="bi bi-hand-index"></i> Click the preview to explore the full interactive version.</p>
+                    <a href="https://lumina-market-intelligence-backend.vercel.app/" target="_blank" rel="noopener" class="btn btn-dark btn-sm magnetic">Open Full Demo <i class="bi bi-arrow-up-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">04 — Results</span>
+            <h2 class="section-title">A multi-step process, <span class="accent-ink">now one click.</span></h2>
+            <p class="section-sub">Deployed in production, the platform replaced the static Excel workflow for analysing any category and period combination.</p>
+        </div>
+
+        <div class="case-kpis results-kpis">
+            <div class="kpi-tile dark reveal"><b><span class="counter" data-to="84" data-suffix="K+">0</span></b><span>Retail audit rows processed</span></div>
+            <div class="kpi-tile reveal"><b><span class="counter" data-to="14">0</span></b><span>Product categories covered</span></div>
+            <div class="kpi-tile reveal"><b><span class="counter" data-to="17">0</span></b><span>Regional &amp; channel markets</span></div>
+            <div class="kpi-tile reveal"><b><span class="counter" data-to="10" data-suffix="+">0</span></b><span>REST API endpoints</span></div>
+            <div class="kpi-tile reveal"><b><span class="counter" data-to="6">0</span></b><span>Interactive pages</span></div>
+            <div class="kpi-tile reveal"><b>0</b><span>Code changes for a new category</span></div>
+        </div>
+
+        <div class="impact-grid">
+            <div class="impact-card before reveal">
+                <small>Before</small>
+                <ol>
+                    <li>Open the raw Nielsen export</li>
+                    <li>Filter by category and period</li>
+                    <li>Build pivot tables</li>
+                    <li>Calculate YoY growth by hand</li>
+                    <li>Repeat for brand, channel, region and SKU</li>
+                </ol>
+            </div>
+            <div class="impact-card after reveal">
+                <small>After</small>
+                <div class="one-click">
+                    <span class="oc-btn"><i class="bi bi-cursor-fill"></i> Select category + period</span>
+                    <i class="bi bi-arrow-down"></i>
+                    <span class="oc-result"><i class="bi bi-check2-all"></i> Every KPI, chart and growth figure, instantly</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="cat-cloud reveal">
+            <span class="tech-label">Categories covered</span>
+            <div class="tags">
+                <span>All Purpose Cream</span><span>Whitening</span><span>Facial Care</span><span>Acne</span><span>Body Care</span>
+                <span>Sun Care</span><span>Antiaging</span><span>Baby</span><span>Lip Care</span><span>Anti-Ageing</span>
+                <span>Makeup Removal</span><span>Wipes</span><span>Soap</span><span>Others</span>
+            </div>
+        </div>
+
+        <div class="tech-row reveal">
+            <span class="tech-label">Built with</span>
+            <div class="tags big"><span>Python</span><span>FastAPI</span><span>Pandas</span><span>REST APIs</span><span>JavaScript</span><span>Chart.js</span><span>HTML / CSS</span><span>Vercel</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section class="section next-section">
+    <div class="container next-pair">
+        <a href="./audio-intelligence.html" class="next-card light reveal">
+            <span class="eyebrow">Previous project</span>
+            <h2>Audio Intelligence</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-left"></i></span>
+        </a>
+        <a href="./index.html#projects" class="next-card reveal">
+            <span class="eyebrow light">Keep exploring</span>
+            <h2>All projects</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-right"></i></span>
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a href="./index.html" class="brand"><span class="brand-mark">YA</span><span class="brand-name">Yousef <b>Ahmed</b></span></a>
+        <p>AI Engineer · Machine Learning · Computer Vision · NLP</p>
+        <small>© <span id="year">2026</span> Yousef Ahmed. All rights reserved.</small>
+    </div>
+</footer>
+
+<button class="fab-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="./js/script.js?v=202611270414"></script>
+</body>
+</html>

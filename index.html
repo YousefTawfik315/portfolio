@@ -1,1071 +1,531 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Yousef Ahmed Portfolio</title>
+    <title>Yousef Ahmed — AI Engineer</title>
+    <meta name="description" content="Yousef Ahmed Tawfik — AI Engineer building LLM agents, speech AI, computer vision and data platforms.">
+    <meta name="theme-color" content="#2f4a3d">
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Bootstrap Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="./css/style.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=202611270414">
+
+    <script>
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
 </head>
 
 <body>
 
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg fixed-top">
-        <div class="container">
-            <a class="navbar-brand" href="#home">Yousef Ahmed</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="bg-grid" aria-hidden="true"></div>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
-                <span class="navbar-toggler-icon"></span>
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
+    <nav class="nav" id="nav">
+        <a href="#home" class="brand">
+            <span class="brand-mark">YA</span>
+            <span class="brand-name">Yousef <b>Ahmed</b></span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">
+                <i class="bi bi-moon-stars"></i>
             </button>
-
-            <div class="collapse navbar-collapse justify-content-end" id="navbarMenu">
-                <ul class="navbar-nav gap-lg-4">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#certificates">Certificates</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#more">More</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                </ul>
-            </div>
+            <a href="#contact" class="btn btn-dark btn-sm nav-cta">Get in Touch <i class="bi bi-arrow-up-right"></i></a>
+            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
         </div>
     </nav>
+</header>
 
-    <!-- Hero Section -->
-    <section id="home" class="hero-section">
-        <div class="container">
-            <div class="row align-items-center min-vh-100">
+<main>
 
-                <div class="col-lg-6">
-                    <span class="badge-status">
-                        <i class="bi bi-stars"></i> Available for Work
-                    </span>
+<!-- ================= HERO ================= -->
+<section id="home" class="hero">
+    <div class="container hero-grid">
 
-                    <h1 class="hero-title">
-                        Hello, I'm <br>
-                        Yousef Ahmed
-                    </h1>
+        <div class="hero-copy">
+            <span class="eyebrow-pill reveal"><span class="pulse"></span> Available for AI &amp; ML opportunities</span>
 
-                    <h3 class="hero-role">
-                        AI Engineer & Data Science Student
-                    </h3>
+            <h1 class="hero-title reveal">
+                <span class="line muted-ink">I build</span>
+                <span class="line">intelligent</span>
+                <span class="line accent-ink">systems.</span>
+            </h1>
 
-                    <p class="hero-subtitle">
-                        Building intelligent systems with Machine Learning, Deep Learning,
-                        Computer Vision, NLP, LLMs, RAG, and Generative AI.
-                    </p>
+            <p class="hero-role reveal">
+                <span class="role-prefix">AI Engineer —</span>
+                <span class="typed" id="typed">LLM Agents</span><span class="caret"></span>
+            </p>
 
-                    <a href="./Yousefcv.pdf" class="download-btn" download>
-                        <i class="bi bi-download"></i>
-                        Download Resume
-                    </a>
+            <p class="hero-sub reveal">
+                AI &amp; Data Science student at AASTMT shipping production AI —
+                bilingual LLM agents, Arabic speech analytics, computer vision
+                and full-stack data platforms.
+            </p>
 
-                    <div class="social-icons">
-                        <a href="https://github.com/YousefTawfik315" target="_blank" title="GitHub">
-                            <i class="bi bi-github"></i>
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/yousef-ahmed-tawfik-7050292a4/" target="_blank" title="LinkedIn">
-                            <i class="bi bi-linkedin"></i>
-                        </a>
-
-                        <a href="mailto:yousef3152003@gmail.com" title="Email">
-                            <i class="bi bi-envelope"></i>
-                        </a>
-                    </div>
+            <div class="hero-ctas reveal">
+                <a href="#projects" class="btn btn-dark magnetic">View Projects <i class="bi bi-arrow-down"></i></a>
+                <a href="./Yousef_Tawfik_CV.pdf" class="btn btn-ghost magnetic" download><i class="bi bi-download"></i> Resume</a>
+                <div class="socials">
+                    <a href="https://github.com/YousefTawfik315" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                    <a href="https://www.linkedin.com/in/yousef-ahmed-tawfik-7050292a4/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    <a href="mailto:yousef3152003@gmail.com" aria-label="Email"><i class="bi bi-envelope"></i></a>
                 </div>
-
-                <div class="col-lg-6 text-center mt-5 mt-lg-0">
-                    <div class="profile-wrapper">
-                        <img src="./images/profile.jpg" alt="Yousef Ahmed" class="profile-img">
-                    </div>
-                </div>
-
             </div>
         </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="skills-section">
-        <div class="container">
+        <!-- Hero visual: small photo in a glass frame with orbits -->
+        <div class="hero-visual reveal">
+            <svg class="orbits" viewBox="0 0 600 520" aria-hidden="true">
+                <ellipse cx="300" cy="260" rx="285" ry="118" transform="rotate(-14 300 260)"/>
+                <ellipse cx="300" cy="260" rx="250" ry="150" transform="rotate(18 300 260)"/>
+                <circle class="orbit-dot d1" r="5"><animateMotion dur="14s" repeatCount="indefinite" rotate="auto"><mpath href="#orbitPathA"/></animateMotion></circle>
+                <circle class="orbit-dot d2" r="4"><animateMotion dur="18s" repeatCount="indefinite" begin="-6s"><mpath href="#orbitPathB"/></animateMotion></circle>
+                <path id="orbitPathA" d="M15,260 a285,118 0 1,0 570,0 a285,118 0 1,0 -570,0" transform="rotate(-14 300 260)" fill="none" stroke="none"/>
+                <path id="orbitPathB" d="M50,260 a250,150 0 1,0 500,0 a250,150 0 1,0 -500,0" transform="rotate(18 300 260)" fill="none" stroke="none"/>
+            </svg>
 
-            <div class="text-center mb-5">
-                <h2 class="section-title">Technical Skills</h2>
-                <p class="section-subtitle">
-                    Technologies and tools I have gained through university,
-                    research, internships, and real-world AI projects.
+            <div class="avatar-frame">
+                <div class="avatar-inner">
+                    <img src="./images/profile.jpg" alt="Yousef Ahmed">
+                </div>
+            </div>
+
+            <span class="float-chip hv-a">LLM Agents</span>
+            <span class="float-chip hv-b">RAG</span>
+            <span class="float-chip hv-c">Speech AI</span>
+            <span class="float-chip hv-d">Computer Vision</span>
+
+            <a href="#contact" class="touch-badge" aria-label="Get in touch">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                    <defs><path id="touchCircle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+                    <text><textPath href="#touchCircle">GET IN TOUCH · GET IN TOUCH · </textPath></text>
+                </svg>
+                <i class="bi bi-arrow-up-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Marquee -->
+    <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Python</span><i class="bi bi-asterisk"></i>
+            <span>PyTorch</span><i class="bi bi-asterisk"></i>
+            <span>LLM Agents</span><i class="bi bi-asterisk"></i>
+            <span>RAG</span><i class="bi bi-asterisk"></i>
+            <span>Whisper</span><i class="bi bi-asterisk"></i>
+            <span>FastAPI</span><i class="bi bi-asterisk"></i>
+            <span>Computer Vision</span><i class="bi bi-asterisk"></i>
+            <span>Docker</span><i class="bi bi-asterisk"></i>
+            <span>Flutter</span><i class="bi bi-asterisk"></i>
+            <span>Transformers</span><i class="bi bi-asterisk"></i>
+        </div>
+    </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats container">
+    <div class="stat-card reveal"><span class="stat-big">IEEE</span><span>Accepted paper — Pepper robot</span></div>
+    <div class="stat-card reveal"><span class="stat-big"><span class="counter" data-to="1145">0</span></span><span>Products in sales-agent catalogue</span></div>
+    <div class="stat-card reveal"><span class="stat-big"><span class="counter" data-to="84" data-suffix="K+">0</span></span><span>Retail audit rows analysed</span></div>
+    <div class="stat-card reveal"><span class="stat-big"><span class="counter" data-to="131">0</span></span><span>Regression tests on audio platform</span></div>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">01 — Selected Work</span>
+            <h2 class="section-title">Projects that turn ideas into <span class="accent-ink">working systems.</span></h2>
+            <p class="section-sub">LLM agents, speech AI, robotics, computer vision and analytics — most of them running in production.</p>
+        </div>
+
+        <!-- Pepper -->
+        <article class="project reveal" data-href="pepper.html">
+            <div class="project-info">
+                <span class="project-index">01</span>
+                <span class="project-type">Graduation Project • IEEE Accepted Paper</span>
+                <h3>Pepper Medical Assistant Robot</h3>
+                <p>
+                    Intelligent bilingual hospital assistant capable of face recognition, patient guidance,
+                    voice interaction, appointment booking and RAG-powered question answering, grounded in a
+                    knowledge base covering 70 doctors, 16 departments and 8 branches.
                 </p>
+                <div class="kpis">
+                    <div><b>2.23 s</b><span>Avg response</span></div>
+                    <div><b>100%</b><span>API success</span></div>
+                    <div><b>9.97%</b><span>Bilingual WER</span></div>
+                    <div><b>±0.30 m</b><span>Navigation</span></div>
+                </div>
+                <div class="tags"><span>Python</span><span>Flask</span><span>RAG</span><span>FAISS</span><span>Gemini</span><span>Whisper</span></div>
+                <div class="project-actions">
+                    <a href="pepper.html" class="btn btn-dark btn-sm btn-explore">Explore Case Study <i class="bi bi-arrow-right"></i></a>
+                    <a href="https://ieeexplore.ieee.org/document/11765712" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="bi bi-journal-text"></i> IEEE Paper</a>
+                </div>
             </div>
-
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card">
-                        <h4><i class="bi bi-code-slash"></i> Programming Languages</h4>
-                        <div class="skill-tags">
-                            <span>Python</span>
-                            <span>C</span>
-                            <span>SQL</span>
-                            <span>Dart</span>
-                            <span>HTML</span>
-                            <span>CSS</span>
-                        </div>
+            <div class="project-media">
+                <div class="frame-bar"><i></i><i></i><i></i><span>pepper-assistant</span></div>
+                <div class="frame-body flow">
+                    <div class="flow-chain">
+                        <div class="flow-node"><i class="bi bi-mic"></i><span>Whisper</span></div>
+                        <span class="flow-link"></span>
+                        <div class="flow-node"><i class="bi bi-search"></i><span>FAISS RAG</span></div>
+                        <span class="flow-link"></span>
+                        <div class="flow-node"><i class="bi bi-stars"></i><span>Gemini</span></div>
+                        <span class="flow-link"></span>
+                        <div class="flow-node"><i class="bi bi-robot"></i><span>Pepper</span></div>
                     </div>
+                    <p class="flow-note"><span class="pulse"></span> 70 doctors · 16 departments · 8 branches</p>
                 </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card">
-                        <h4><i class="bi bi-cpu"></i> AI & Data Science</h4>
-                        <div class="skill-tags">
-                            <span>Machine Learning</span>
-                            <span>Deep Learning</span>
-                            <span>Computer Vision</span>
-                            <span>NLP</span>
-                            <span>LLMs</span>
-                            <span>Speech-to-Text</span>
-                            <span>Speaker Diarization</span>
-                            <span>Sentiment Analysis</span>
-                            <span>Data Mining</span>
-                            <span>Big Data</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card">
-                        <h4><i class="bi bi-box"></i> Frameworks & Libraries</h4>
-                        <div class="skill-tags">
-                            <span>TensorFlow</span>
-                            <span>PyTorch</span>
-                            <span>Keras</span>
-                            <span>Scikit-learn</span>
-                            <span>Transformers</span>
-                            <span>Whisper</span>
-                            <span>YOLO</span>
-                            <span>OpenCV</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card">
-                        <h4><i class="bi bi-stars"></i> Generative AI & LLM Agents</h4>
-                        <div class="skill-tags">
-                            <span>LLM Agents</span>
-                            <span>Function Calling</span>
-                            <span>RAG</span>
-                            <span>FAISS</span>
-                            <span>Vector Search</span>
-                            <span>Gemini API</span>
-                            <span>Prompt Engineering</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card">
-                        <h4><i class="bi bi-phone"></i> Mobile Development</h4>
-                        <div class="skill-tags">
-                            <span>Flutter</span>
-                            <span>Firebase</span>
-                            <span>Android Studio</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="skill-card">
-                        <h4><i class="bi bi-tools"></i> Tools & Technologies</h4>
-                        <div class="skill-tags">
-                            <span>Git</span>
-                            <span>GitHub</span>
-                            <span>FastAPI</span>
-                            <span>Docker</span>
-                            <span>Pandas</span>
-                            <span>Web Scraping</span>
-                            <span>SQLite</span>
-                            <span>REST APIs</span>
-                            <span>Chart.js</span>
-                            <span>Google Colab</span>
-                            <span>Jupyter</span>
-                        </div>
-                    </div>
-                </div>
-
             </div>
-        </div>
-    </section>
-   <!-- ====================== Projects ====================== -->
+        </article>
 
-<section id="projects" class="projects-section">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h2 class="section-title">
-                Featured Projects
-            </h2>
-
-            <p class="section-subtitle">
-                A collection of LLM agents, AI, Computer Vision, NLP, Data Analytics,
-                Mobile Development, Robotics, and Business Intelligence projects.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- Pepper -->
-
-            <div class="col-lg-12">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-robot"></i>
-                    </div>
-
-                    <h3>Pepper Medical Assistant Robot</h3>
-
-                    <h6 class="project-type">
-                        Graduation Project • IEEE Accepted Paper
-                    </h6>
-
-                    <p>
-                        Intelligent bilingual hospital assistant capable of
-                        face recognition, patient guidance, voice interaction,
-                        appointment booking and RAG-powered question answering,
-                        grounded in a knowledge base covering 70 doctors,
-                        16 departments and 8 branches.
-                    </p>
-
-                    <div class="project-kpis">
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">2.23 s</span>
-                            <span class="kpi-label">Average response</span>
-                        </div>
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">100%</span>
-                            <span class="kpi-label">API success rate</span>
-                        </div>
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">9.97%</span>
-                            <span class="kpi-label">Bilingual Whisper WER</span>
-                        </div>
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">&plusmn;0.30 m</span>
-                            <span class="kpi-label">Navigation accuracy</span>
-                        </div>
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">70 / 16 / 8</span>
-                            <span class="kpi-label">Doctors / departments / branches</span>
-                        </div>
-
-                    </div>
-
-                    <div class="project-tags">
-
-                        <span>Python</span>
-                        <span>Flask</span>
-                        <span>RAG</span>
-                        <span>FAISS</span>
-                        <span>Gemini</span>
-                        <span>Whisper</span>
-
-                    </div>
-
+        <!-- Smart Sales Assistant -->
+        <article class="project reverse reveal" data-href="smart-sales-assistant.html">
+            <div class="project-info">
+                <span class="project-index">02</span>
+                <span class="project-type">Bilingual AI Sales Agent • LLM Function Calling</span>
+                <h3>Smart Sales Assistant</h3>
+                <p>
+                    An LLM agent built on a function-calling architecture with 12 custom tools spanning retrieval,
+                    category routing, cart management and order placement — it selects and chains tools per message
+                    instead of following a fixed script. Every product fact comes from a database tool call, eliminating
+                    hallucinated products and prices.
+                </p>
+                <p>
+                    Bilingual Arabic/English search with normalisation, cross-language synonyms and Levenshtein typo
+                    correction, plus FAISS vector search over multilingual embeddings. A 1,145-product catalogue enriched
+                    via scraping and exact SKU matching, a provider-agnostic LLM layer (OpenAI / Gemini) and Docker.
+                </p>
+                <div class="tags"><span>Python</span><span>FastAPI</span><span>LLM Agents</span><span>Function Calling</span><span>RAG</span><span>FAISS</span><span>SQLite</span><span>Docker</span></div>
+                <div class="project-actions">
+                    <a href="smart-sales-assistant.html" class="btn btn-dark btn-sm btn-explore">Explore Case Study <i class="bi bi-arrow-right"></i></a>
+                    <button type="button" class="btn btn-ghost btn-sm demo-btn" data-video="./Media1.mp4"><i class="bi bi-play-fill"></i> Watch Demo</button>
                 </div>
-
             </div>
-
-            <!-- Smart Sales Assistant -->
-
-            <div class="col-lg-12">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-chat-dots"></i>
-                    </div>
-
-                    <h3>Smart Sales Assistant</h3>
-
-                    <h6 class="project-type">
-                        Bilingual AI Sales Agent • LLM Function Calling
-                    </h6>
-
-                    <p>
-                        Built an LLM agent using a function-calling (tool-use) architecture with
-                        12 custom tools spanning retrieval, category routing, cart management and
-                        order placement — the agent autonomously selects and chains tools per user
-                        message instead of following a fixed script. Engineered grounded retrieval
-                        so every product fact originates from a database tool call, eliminating
-                        hallucinated products and prices.
-                    </p>
-
-                    <p>
-                        Implemented bilingual Arabic/English search with text normalisation,
-                        cross-language synonym expansion and Levenshtein typo correction, plus
-                        FAISS vector search over multilingual embeddings. Enriched a 1,145-product
-                        catalogue through web scraping and exact SKU matching, and built a
-                        provider-agnostic LLM layer (OpenAI / Gemini)
-                        switchable by config. Containerised with Docker.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>LLM Agents</span>
-                        <span>Function Calling</span>
-                        <span>RAG</span>
-                        <span>FAISS</span>
-                        <span>SQLite</span>
-                        <span>Docker</span>
-
-                    </div>
-
-                    <button type="button"
-                            class="project-link project-demo-btn"
-                            data-video="./Media1.mp4">
-                        <i class="bi bi-play-circle-fill"></i>
-                        View Example
-                    </button>
-
+            <div class="project-media">
+                <div class="frame-bar"><i></i><i></i><i></i><span>smart-sales-assistant</span></div>
+                <div class="frame-body video-preview" role="img" aria-label="Smart Sales Assistant demo">
+                    <video src="./Media1.mp4" muted loop playsinline preload="metadata"></video>
                 </div>
-
             </div>
+        </article>
 
-            <!-- Audio Intelligence Platform -->
-
-            <div class="col-lg-12">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-soundwave"></i>
-                    </div>
-
-                    <h3>Audio Intelligence Platform</h3>
-
-                    <h6 class="project-type">
-                        Arabic Call Analysis &bull; Speech, Diarization &amp; Sentiment
-                    </h6>
-
-                    <p>
-                        Upload an Arabic call recording and get back who spoke, what they said,
-                        how they felt, and a manager's summary — as a web page and a downloadable
-                        PDF. Built a hybrid speech-to-text layer that runs on the OpenAI API by
-                        default and falls back automatically to a local faster-whisper model when
-                        there is no key or the call fails, so the app stays fully functional
-                        offline.
-                    </p>
-
-                    <p>
-                        Orchestrated six models across cloud and local inference — transcription,
-                        pyannote speaker diarization, and an Arabic MARBERT sentiment classifier
-                        that always runs locally so recordings never have to leave the machine.
-                        Added an LLM agent producing structured executive summaries, key points
-                        and action items, plus a manager-facing PDF with correct Arabic letter
-                        joining and right-to-left layout for mixed Arabic/Latin text. Shipped with
-                        a waveform player and play-synced transcript, CI, a credential-scanning
-                        pre-commit hook, and a CPU-only Docker image.
-                    </p>
-
-                    <div class="project-kpis">
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">6 models</span>
-                            <span class="kpi-label">4 running fully local</span>
-                        </div>
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">Hybrid STT</span>
-                            <span class="kpi-label">Cloud-first with automatic local fallback</span>
-                        </div>
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">131</span>
-                            <span class="kpi-label">Regression tests</span>
-                        </div>
-
-                        <div class="kpi-item">
-                            <span class="kpi-value">0.3 s</span>
-                            <span class="kpi-label">Local sentiment inference</span>
-                        </div>
-
-                    </div>
-
-                    <div class="project-tags">
-
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>Whisper</span>
-                        <span>pyannote</span>
-                        <span>MARBERT</span>
-                        <span>Transformers</span>
-                        <span>Docker</span>
-
-                    </div>
-
-                    <button type="button"
-                            class="project-link project-demo-btn"
-                            data-video="./linkedin.mp4">
-                        <i class="bi bi-play-circle-fill"></i>
-                        View Example
-                    </button>
-
+        <!-- Audio Intelligence -->
+        <article class="project reveal" data-href="audio-intelligence.html">
+            <div class="project-info">
+                <span class="project-index">03</span>
+                <span class="project-type">Arabic Call Analysis • Speech, Diarization &amp; Sentiment</span>
+                <h3>Audio Intelligence Platform</h3>
+                <p>
+                    Upload an Arabic call recording and get back who spoke, what they said, how they felt, and a manager's
+                    summary — as a web page and a downloadable PDF. A hybrid speech-to-text layer runs on the OpenAI API and
+                    falls back automatically to local faster-whisper, so the app stays fully functional offline.
+                </p>
+                <p>
+                    Six models orchestrated across cloud and local inference — transcription, pyannote diarization and an
+                    Arabic MARBERT sentiment classifier that always runs locally. An LLM agent writes executive summaries
+                    and action items; the PDF handles Arabic letter joining and RTL layout. Waveform player with synced
+                    transcript, CI, credential-scanning pre-commit hook and a CPU-only Docker image.
+                </p>
+                <div class="kpis">
+                    <div><b>6</b><span>Models · 4 local</span></div>
+                    <div><b>131</b><span>Regression tests</span></div>
+                    <div><b>0.3 s</b><span>Local sentiment</span></div>
+                    <div><b>Hybrid</b><span>Cloud + local STT</span></div>
                 </div>
-
-            </div>
-
-            <!-- Market Intelligence Dashboard -->
-
-            <div class="col-lg-12">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-graph-up-arrow"></i>
-                    </div>
-
-                    <h3>Market Intelligence Dashboard</h3>
-
-                    <h6 class="project-type">
-                        Full-Stack Data Analytics Platform
-                    </h6>
-
-                    <p>
-                        End-to-end retail market intelligence dashboard for a cosmetics company,
-                        processing 84,000+ rows of multi-year retail audit data across 14 product
-                        categories and 17 regional and channel markets. Designed an adaptive
-                        segmentation algorithm that automatically detects meaningful sub-category
-                        splits per product line, eliminating hardcoded category logic so the system
-                        scales to any new category without code changes.
-                    </p>
-
-                    <p>
-                        Engineered a FastAPI backend with 10+ REST endpoints delivering real-time
-                        brand, channel, region and SKU-level analytics, including automated
-                        year-over-year growth calculations. Built a fully interactive 6-page
-                        frontend with global filtering by category and period — replacing a static
-                        Excel workflow and cutting analysis of any category/period combination
-                        from a manual multi-step process to a single click.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>Pandas</span>
-                        <span>JavaScript</span>
-                        <span>Chart.js</span>
-                        <span>REST APIs</span>
-
-                    </div>
-
-                    <a href="https://lumina-market-intelligence-backend.vercel.app/"
-                       target="_blank"
-                       rel="noopener"
-                       class="project-link">
-                        <i class="bi bi-box-arrow-up-right"></i>
-                        Live Demo
-                    </a>
-
+                <div class="tags"><span>Python</span><span>FastAPI</span><span>Whisper</span><span>pyannote</span><span>MARBERT</span><span>Transformers</span><span>Docker</span></div>
+                <div class="project-actions">
+                    <a href="audio-intelligence.html" class="btn btn-dark btn-sm btn-explore">Explore Case Study <i class="bi bi-arrow-right"></i></a>
+                    <button type="button" class="btn btn-ghost btn-sm demo-btn" data-video="./linkedin.mp4"><i class="bi bi-play-fill"></i> Watch Demo</button>
                 </div>
-
             </div>
-
-            <!-- Tabib AI -->
-
-            <div class="col-lg-6">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-phone"></i>
-                    </div>
-
-                    <h3>Tabib AI</h3>
-
-                    <h6 class="project-type">
-                        Mobile Medical Assistant
-                    </h6>
-
-                    <p>
-                        Flutter application supporting AI medical consultation,
-                        symptom checker, emergency assistance and bilingual
-                        Arabic/English interface.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Flutter</span>
-                        <span>Firebase</span>
-                        <span>Gemini</span>
-                        <span>Dart</span>
-
-                    </div>
-
+            <div class="project-media">
+                <div class="frame-bar"><i></i><i></i><i></i><span>audio-intelligence</span></div>
+                <div class="frame-body sound-video" role="button" tabindex="0" aria-label="Play the Audio Intelligence Platform demo with sound">
+                    <video src="./linkedin.mp4" poster="./images/posters/audio-demo.jpg" playsinline preload="none"></video>
+                    <span class="sound-start"><i class="bi bi-play-fill"></i><span>Play with sound</span></span>
                 </div>
-
             </div>
+        </article>
 
-            <!-- Skin -->
-
-            <div class="col-lg-6">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-heart-pulse"></i>
-                    </div>
-
-                    <h3>Skin Lesion Classification</h3>
-
-                    <h6 class="project-type">
-                        Deep Learning
-                    </h6>
-
-                    <p>
-                        CNN model trained on the HAM10000 dataset for automatic
-                        classification of seven skin diseases.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>TensorFlow</span>
-                        <span>Keras</span>
-                        <span>CNN</span>
-                        <span>Python</span>
-
-                    </div>
-
+        <!-- Market Intelligence -->
+        <article class="project reverse reveal" data-href="market-intelligence.html">
+            <div class="project-info">
+                <span class="project-index">04</span>
+                <span class="project-type">Full-Stack Data Analytics Platform</span>
+                <h3>Market Intelligence Dashboard</h3>
+                <p>
+                    End-to-end retail market intelligence for a cosmetics company, processing 84,000+ rows of multi-year
+                    retail audit data across 14 product categories and 17 regional and channel markets. An adaptive
+                    segmentation algorithm detects meaningful sub-category splits automatically, so new categories need
+                    no code changes.
+                </p>
+                <p>
+                    FastAPI backend with 10+ REST endpoints for brand, channel, region and SKU-level analytics with
+                    automated YoY growth, and a 6-page interactive frontend with global filters — replacing a static Excel
+                    workflow with a single click.
+                </p>
+                <div class="tags"><span>Python</span><span>FastAPI</span><span>Pandas</span><span>JavaScript</span><span>Chart.js</span><span>REST APIs</span></div>
+                <div class="project-actions">
+                    <a href="market-intelligence.html" class="btn btn-dark btn-sm btn-explore">Explore Case Study <i class="bi bi-arrow-right"></i></a>
+                    <a href="https://lumina-market-intelligence-backend.vercel.app/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Live Demo <i class="bi bi-arrow-up-right"></i></a>
                 </div>
-
             </div>
-
-            <!-- Traffic -->
-
-            <div class="col-lg-6">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-sign-stop"></i>
+            <div class="project-media">
+                <div class="frame-bar"><i></i><i></i><i></i><span>market-intelligence</span></div>
+                <div class="frame-body chart-mock">
+                    <div class="mock-kpis">
+                        <div><small>Categories</small><b>14</b></div>
+                        <div><small>Markets</small><b>17</b></div>
+                        <div><small>Endpoints</small><b>10+</b></div>
                     </div>
-
-                    <h3>Traffic Sign Detection</h3>
-
-                    <h6 class="project-type">
-                        Computer Vision
-                    </h6>
-
-                    <p>
-                        AI model for detecting and classifying traffic signs
-                        using MobileNetV2 and OpenCV on the GTSRB dataset.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>OpenCV</span>
-                        <span>TensorFlow</span>
-                        <span>MobileNetV2</span>
-
+                    <div class="mock-bars">
+                        <span style="--h:42%"></span><span style="--h:65%"></span><span style="--h:51%"></span>
+                        <span style="--h:78%"></span><span style="--h:60%"></span><span style="--h:88%"></span>
+                        <span style="--h:72%"></span><span style="--h:95%"></span>
                     </div>
-
                 </div>
-
             </div>
+        </article>
 
-            <!-- NLP -->
-
-            <div class="col-lg-6">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-file-earmark-text"></i>
-                    </div>
-
-                    <h3>AI Text Summarization</h3>
-
-                    <h6 class="project-type">
-                        Natural Language Processing
-                    </h6>
-
-                    <p>
-                        Compared extractive summarization using BERT with
-                        abstractive summarization using T5 transformer models.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>BERT</span>
-                        <span>T5</span>
-                        <span>NLP</span>
-                        <span>Transformers</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- BI -->
-
-            <div class="col-lg-6">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-bar-chart-line"></i>
-                    </div>
-
-                    <h3>Business Intelligence Dashboard</h3>
-
-                    <h6 class="project-type">
-                        Power BI Analytics
-                    </h6>
-
-                    <p>
-                        Interactive executive dashboards for KPI tracking,
-                        sales analysis, ETL and business decision support.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Power BI</span>
-                        <span>DAX</span>
-                        <span>ETL</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Market Basket -->
-
-            <div class="col-lg-6">
-
-                <div class="project-card">
-
-                    <div class="project-icon">
-                        <i class="bi bi-cart-check"></i>
-                    </div>
-
-                    <h3>Market Basket Analysis</h3>
-
-                    <h6 class="project-type">
-                        Data Mining
-                    </h6>
-
-                    <p>
-                        Applied the Apriori algorithm and association rule mining
-                        to discover purchasing patterns and improve product
-                        recommendation strategies.
-                    </p>
-
-                    <div class="project-tags">
-
-                        <span>Python</span>
-                        <span>Apriori</span>
-                        <span>Association Rules</span>
-                        <span>Data Mining</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
+        <!-- Other projects -->
+        <div class="sub-head reveal">
+            <h3>More projects</h3>
+            <span class="line-fill"></span>
         </div>
 
+        <div class="mini-grid">
+            <article class="mini-card reveal">
+                <div class="mini-icon"><i class="bi bi-phone"></i></div>
+                <span class="project-type">Mobile Medical Assistant</span>
+                <h4>Tabib AI</h4>
+                <p>Flutter app with AI medical consultation, symptom checker, emergency assistance and a bilingual Arabic/English interface.</p>
+                <div class="tags"><span>Flutter</span><span>Firebase</span><span>Gemini</span><span>Dart</span></div>
+            </article>
+            <article class="mini-card reveal">
+                <div class="mini-icon"><i class="bi bi-heart-pulse"></i></div>
+                <span class="project-type">Deep Learning</span>
+                <h4>Skin Lesion Classification</h4>
+                <p>CNN trained on HAM10000 for automatic classification of seven skin diseases.</p>
+                <div class="tags"><span>TensorFlow</span><span>Keras</span><span>CNN</span><span>Python</span></div>
+            </article>
+            <article class="mini-card reveal">
+                <div class="mini-icon"><i class="bi bi-sign-stop"></i></div>
+                <span class="project-type">Computer Vision</span>
+                <h4>Traffic Sign Detection</h4>
+                <p>Detecting and classifying traffic signs with MobileNetV2 and OpenCV on the GTSRB dataset.</p>
+                <div class="tags"><span>OpenCV</span><span>TensorFlow</span><span>MobileNetV2</span></div>
+            </article>
+            <article class="mini-card reveal">
+                <div class="mini-icon"><i class="bi bi-file-earmark-text"></i></div>
+                <span class="project-type">Natural Language Processing</span>
+                <h4>AI Text Summarization</h4>
+                <p>Compared extractive summarization with BERT against abstractive summarization with T5.</p>
+                <div class="tags"><span>BERT</span><span>T5</span><span>NLP</span><span>Transformers</span></div>
+            </article>
+            <article class="mini-card reveal">
+                <div class="mini-icon"><i class="bi bi-bar-chart-line"></i></div>
+                <span class="project-type">Power BI Analytics</span>
+                <h4>Business Intelligence Dashboard</h4>
+                <p>Executive dashboards for KPI tracking, sales analysis, ETL and decision support.</p>
+                <div class="tags"><span>Power BI</span><span>DAX</span><span>ETL</span></div>
+            </article>
+            <article class="mini-card reveal">
+                <div class="mini-icon"><i class="bi bi-cart-check"></i></div>
+                <span class="project-type">Data Mining</span>
+                <h4>Market Basket Analysis</h4>
+                <p>Apriori and association rule mining to discover purchasing patterns and improve recommendations.</p>
+                <div class="tags"><span>Python</span><span>Apriori</span><span>Association Rules</span></div>
+            </article>
+        </div>
     </div>
-
-</section>
-<!-- ================= Certificates ================= -->
-
-<section id="certificates" class="certificates-section">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h2 class="section-title">
-                Certificates
-            </h2>
-
-            <p class="section-subtitle">
-                Check out some of my certificates, ranging from
-                internships to specialized technical training.
-            </p>
-
-        </div>
-
-        <div class="certificates-carousel" id="certificatesCarousel">
-
-            <button class="cert-nav cert-nav-prev" aria-label="Previous certificate">
-                <i class="bi bi-chevron-left"></i>
-            </button>
-
-            <div class="certificate-track" id="certificateTrack">
-
-                <div class="certificate-card"
-                     data-title="ITI"
-                     data-issuer="Information Technology Institute &middot; Machine Learning (60 hrs)">
-                    <img src="./images/iti.jpeg" alt="ITI Machine Learning Certificate">
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </div>
-
-                <div class="certificate-card"
-                     data-title="Summer Internship"
-                     data-issuer="Akhnaton Trading &amp; Distribution &middot; Digital Transformation">
-                    <img src="./images/certificate-internship.jpeg" alt="Akhnaton Trading and Distribution Internship Certificate">
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </div>
-
-                <div class="certificate-card"
-                     data-title="AMIT"
-                     data-issuer="Master Machine Learning &amp; AI Diploma &middot; Grade 92%">
-                    <img src="./images/Amit.jpeg" alt="AMIT Machine Learning and AI Diploma">
-                    <span class="cert-zoom"><i class="bi bi-arrows-fullscreen"></i></span>
-                </div>
-
-            </div>
-
-            <button class="cert-nav cert-nav-next" aria-label="Next certificate">
-                <i class="bi bi-chevron-right"></i>
-            </button>
-
-        </div>
-
-        <div class="certificate-caption">
-            <h4 id="certTitle"></h4>
-            <p id="certIssuer"></p>
-        </div>
-
-        <div class="certificate-dots" id="certificateDots"></div>
-
-    </div>
-
 </section>
 
-<!-- Certificate Lightbox -->
-<div class="cert-lightbox" id="certLightbox">
-    <button class="cert-lightbox-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    <img src="" alt="Certificate preview" id="certLightboxImg">
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">02 — Toolkit</span>
+            <h2 class="section-title">Built around <span class="accent-ink">useful technology.</span></h2>
+            <p class="section-sub">Tools I've gained through university, research, internships and real-world AI projects.</p>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="bi bi-cpu"></i></div>
+                <h4>AI &amp; Data Science</h4>
+                <div class="tags"><span>Machine Learning</span><span>Deep Learning</span><span>Computer Vision</span><span>NLP</span><span>LLMs</span><span>Speech-to-Text</span><span>Speaker Diarization</span><span>Sentiment Analysis</span><span>Data Mining</span><span>Big Data</span></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="bi bi-stars"></i></div>
+                <h4>Generative AI &amp; LLM Agents</h4>
+                <div class="tags"><span>LLM Agents</span><span>Function Calling</span><span>RAG</span><span>FAISS</span><span>Vector Search</span><span>Gemini API</span><span>Prompt Engineering</span></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="bi bi-box"></i></div>
+                <h4>Frameworks &amp; Libraries</h4>
+                <div class="tags"><span>TensorFlow</span><span>PyTorch</span><span>Keras</span><span>Scikit-learn</span><span>Transformers</span><span>Whisper</span><span>YOLO</span><span>OpenCV</span></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="bi bi-code-slash"></i></div>
+                <h4>Programming Languages</h4>
+                <div class="tags"><span>Python</span><span>C</span><span>SQL</span><span>Dart</span><span>HTML</span><span>CSS</span></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="bi bi-tools"></i></div>
+                <h4>Tools &amp; Technologies</h4>
+                <div class="tags"><span>Git</span><span>GitHub</span><span>FastAPI</span><span>Docker</span><span>Pandas</span><span>Web Scraping</span><span>SQLite</span><span>REST APIs</span><span>Chart.js</span><span>Colab</span><span>Jupyter</span></div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-icon"><i class="bi bi-phone"></i></div>
+                <h4>Mobile Development</h4>
+                <div class="tags"><span>Flutter</span><span>Firebase</span><span>Android Studio</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CERTIFICATES ================= -->
+<section id="certificates" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">03 — Credentials</span>
+            <h2 class="section-title">Certificates &amp; <span class="accent-ink">training.</span></h2>
+            <p class="section-sub">From internships to specialised technical diplomas. Click any certificate to view it full size.</p>
+        </div>
+
+        <div class="cert-grid">
+            <button class="cert-card reveal" data-img="./images/iti.jpeg">
+                <div class="cert-img"><img src="./images/iti.jpeg" alt="ITI Machine Learning Certificate" loading="lazy"><span class="round-arrow"><i class="bi bi-arrows-angle-expand"></i></span></div>
+                <h4>ITI</h4>
+                <p>Information Technology Institute · Machine Learning (60 hrs)</p>
+            </button>
+            <button class="cert-card reveal" data-img="./images/certificate-internship.jpeg">
+                <div class="cert-img"><img src="./images/certificate-internship.jpeg" alt="Akhnaton internship certificate" loading="lazy"><span class="round-arrow"><i class="bi bi-arrows-angle-expand"></i></span></div>
+                <h4>Summer Internship</h4>
+                <p>Akhnaton Trading &amp; Distribution · Digital Transformation</p>
+            </button>
+            <button class="cert-card reveal" data-img="./images/Amit.jpeg">
+                <div class="cert-img"><img src="./images/Amit.jpeg" alt="AMIT Machine Learning and AI Diploma" loading="lazy"><span class="round-arrow"><i class="bi bi-arrows-angle-expand"></i></span></div>
+                <h4>AMIT</h4>
+                <p>Master Machine Learning &amp; AI Diploma · Grade 92%</p>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT / MORE ================= -->
+<section id="about" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">04 — Beyond Code</span>
+            <h2 class="section-title">More <span class="accent-ink">about me.</span></h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="about-card reveal">
+                <h4><i class="bi bi-translate"></i> Languages</h4>
+                <div class="lang"><span>Arabic</span><small>Native</small><div class="bar"><i style="--w:100%"></i></div></div>
+                <div class="lang"><span>English</span><small>Professional working</small><div class="bar"><i style="--w:85%"></i></div></div>
+                <div class="lang"><span>German</span><small>B1</small><div class="bar"><i style="--w:50%"></i></div></div>
+            </div>
+            <div class="about-card reveal">
+                <h4><i class="bi bi-stars"></i> Interests</h4>
+                <div class="tags big"><span>🤖 Artificial Intelligence</span><span>🧠 Machine Learning</span><span>💻 Software Development</span><span>⚽ Football</span><span>🏋️ Fitness</span><span>📚 New Technologies</span></div>
+            </div>
+            <div class="about-card dark reveal">
+                <h4><i class="bi bi-mortarboard"></i> Education</h4>
+                <p class="edu-name">Arab Academy for Science, Technology &amp; Maritime Transport</p>
+                <p class="edu-sub">College of Artificial Intelligence</p>
+                <span class="edu-loc"><i class="bi bi-geo-alt"></i> Based in Kuwait</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section">
+    <div class="container">
+        <div class="contact-panel reveal">
+            <div class="contact-left">
+                <span class="eyebrow light">05 — Let's Build</span>
+                <h2 class="contact-title">
+                    <span>Let's build</span>
+                    <span class="outline">something</span>
+                    <span>intelligent.</span>
+                </h2>
+                <p>Looking for an AI engineer, ML developer, or a collaborator on an exciting project? I'd love to hear from you.</p>
+                <div class="contact-ctas">
+                    <a href="mailto:yousef3152003@gmail.com" class="btn btn-light magnetic"><i class="bi bi-envelope"></i> Send an Email</a>
+                    <a href="https://wa.me/201016033217" target="_blank" rel="noopener" class="btn btn-outline-light magnetic"><i class="bi bi-whatsapp"></i> WhatsApp</a>
+                    <a href="./Yousef_Tawfik_CV.pdf" download class="btn btn-outline-light magnetic"><i class="bi bi-download"></i> Resume</a>
+                </div>
+            </div>
+
+            <div class="contact-right">
+                <a class="contact-item" href="mailto:yousef3152003@gmail.com">
+                    <i class="bi bi-envelope"></i><div><small>Email</small><span>yousef3152003@gmail.com</span></div>
+                </a>
+                <a class="contact-item" href="https://wa.me/201016033217" target="_blank" rel="noopener">
+                    <i class="bi bi-telephone"></i><div><small>Phone / WhatsApp</small><span>+20 101 603 3217</span></div>
+                </a>
+                <a class="contact-item" href="https://www.linkedin.com/in/yousef-ahmed-tawfik-7050292a4/" target="_blank" rel="noopener">
+                    <i class="bi bi-linkedin"></i><div><small>LinkedIn</small><span>Yousef Ahmed Tawfik</span></div>
+                </a>
+                <a class="contact-item" href="https://github.com/YousefTawfik315" target="_blank" rel="noopener">
+                    <i class="bi bi-github"></i><div><small>GitHub</small><span>YousefTawfik315</span></div>
+                </a>
+                <i class="bi bi-asterisk contact-star spin"></i>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a href="#home" class="brand"><span class="brand-mark">YA</span><span class="brand-name">Yousef <b>Ahmed</b></span></a>
+        <p>AI Engineer · Machine Learning · Computer Vision · NLP</p>
+        <small>© <span id="year">2026</span> Yousef Ahmed. All rights reserved.</small>
+    </div>
+</footer>
+
+<!-- Floating buttons -->
+<a href="https://wa.me/201016033217" target="_blank" rel="noopener" class="fab-wa" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>
+<button class="fab-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<!-- Video modal -->
+<div class="modal" id="videoModal" aria-hidden="true">
+    <button class="modal-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div class="modal-inner">
+        <video id="demoVideo" controls playsinline preload="metadata"></video>
+    </div>
 </div>
 
-<!-- Project Demo Video Modal -->
-<div class="video-modal" id="videoModal">
-    <button class="video-modal-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
-    <div class="video-modal-inner">
-        <video id="demoVideo" controls playsinline preload="metadata">
-            Your browser does not support the video tag.
-        </video>
+<!-- Certificate lightbox -->
+<div class="modal" id="certModal" aria-hidden="true">
+    <button class="modal-close" aria-label="Close"><i class="bi bi-x-lg"></i></button>
+    <div class="modal-inner">
+        <img id="certModalImg" src="" alt="Certificate preview">
     </div>
 </div>
-<!-- ================= More ================= -->
 
-<section id="more" class="more-section">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h2 class="section-title">
-                More About Me
-            </h2>
-
-            <p class="section-subtitle">
-                Beyond programming, here are the languages I speak and some of my personal interests.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- Languages -->
-
-            <div class="col-lg-6">
-
-                <div class="more-card">
-
-                    <h3>
-                        <i class="bi bi-translate"></i>
-                        Languages
-                    </h3>
-
-                    <div class="language-item">
-                        <span> Arabic</span>
-                        <small>Native</small>
-                    </div>
-
-                    <div class="language-item">
-                        <span> English</span>
-                        <small>Professional Working Proficiency</small>
-                    </div>
-
-                    <div class="language-item">
-                        <span> German</span>
-                        <small>B1</small>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Interests -->
-
-            <div class="col-lg-6">
-
-                <div class="more-card">
-
-                    <h3>
-                        <i class="bi bi-stars"></i>
-                        Interests
-                    </h3>
-
-                    <div class="interest-tags">
-
-                        <span>🤖 Artificial Intelligence</span>
-
-                        <span>🧠 Machine Learning</span>
-
-                        <span>💻 Software Development</span>
-
-                        <span>⚽ Football</span>
-
-                        <span>🏋️ Fitness</span>
-
-                        <span>📚 Learning New Technologies</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<!--======================
-        Contact
-=======================-->
-
-<section id="contact" class="contact-section">
-
-    <div class="container">
-
-        <div class="text-center mb-5">
-
-            <h2 class="section-title">
-                Let's Connect
-            </h2>
-
-            <p class="section-subtitle">
-                I'm always open to discussing AI projects, internships,
-                research opportunities, or collaborations.
-            </p>
-
-        </div>
-
-        <div class="row g-4">
-
-            <!-- Contact Info -->
-
-            <div class="col-lg-5">
-
-                <div class="contact-card">
-
-                    <!-- Email -->
-
-                    <div class="contact-item">
-
-                        <i class="bi bi-envelope-fill"></i>
-
-                        <div>
-
-                            <h5>Email</h5>
-
-                            <a href="mailto:yousef3152003@gmail.com">
-                                yousef3152003@gmail.com
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Phone -->
-
-                    <div class="contact-item">
-
-                        <i class="bi bi-phone-fill"></i>
-
-                        <div>
-
-                            <h5>Phone</h5>
-
-                            <div class="d-flex align-items-center gap-2">
-
-                                <span>+20 1016033217</span>
-
-                                <a href="https://wa.me/201016033217"
-                                   target="_blank"
-                                   class="whatsapp-btn"
-                                   title="Chat on WhatsApp">
-
-                                    <i class="bi bi-whatsapp"></i>
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <!-- Location -->
-
-                    <div class="contact-item">
-
-                        <i class="bi bi-geo-alt-fill"></i>
-
-                        <div>
-
-                            <h5>Location</h5>
-
-                            <p>Kuwait</p>
-
-                        </div>
-
-                    </div>
-
-                    <!-- University -->
-
-                    <div class="contact-item">
-
-                        <i class="bi bi-mortarboard-fill"></i>
-
-                        <div>
-
-                            <h5>University</h5>
-
-                            <p>Arab Academy for Science, Technology & Maritime Transport</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Right Side -->
-
-            <div class="col-lg-7">
-
-                <div class="contact-card">
-
-                    <h3 class="mb-4">
-                        Ready to Work Together?
-                    </h3>
-
-                    <p class="mb-4">
-
-                        Whether you're looking for an AI intern,
-                        a machine learning developer, or want to
-                        collaborate on an exciting project,
-                        I'd love to hear from you.
-
-                    </p>
-
-                    <a href="./Yousefcv.pdf"
-                       download
-                       class="download-btn w-100 mb-4">
-
-                        <i class="bi bi-download"></i>
-
-                        Download Resume
-
-                    </a>
-
-                    <div class="contact-social">
-
-                        <a href="https://github.com/YousefTawfik315"
-                           target="_blank">
-
-                            <i class="bi bi-github"></i>
-
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/yousef-ahmed-tawfik-7050292a4/"
-                           target="_blank">
-
-                            <i class="bi bi-linkedin"></i>
-
-                        </a>
-
-                        <a href="mailto:yousef3152003@gmail.com">
-
-                            <i class="bi bi-envelope-fill"></i>
-
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <footer class="portfolio-footer">
-
-            <h4>Yousef Ahmed</h4>
-
-            <p>
-                Artificial Intelligence Student |
-                Machine Learning |
-                Computer Vision |
-                NLP
-            </p>
-
-            <small>
-                © 2026 Yousef Ahmed. All Rights Reserved.
-            </small>
-
-        </footer>
-
-    </div>
-
-</section>
-
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./js/script.js"></script>
+<script src="./js/script.js?v=202611270414"></script>
 </body>
 </html>

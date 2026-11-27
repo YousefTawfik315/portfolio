@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Intelligence Platform — Yousef Ahmed</title>
+    <meta name="description" content="Case study: an Arabic call-analysis platform with hybrid cloud/local speech-to-text, speaker diarization, MARBERT sentiment and AI summaries.">
+    <meta name="theme-color" content="#2f4a3d">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./css/style.css?v=202611270414">
+    <link rel="stylesheet" href="./css/project.css?v=202611270414">
+
+    <script>
+        try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+</head>
+
+<body class="case-page">
+
+<div class="scroll-progress" id="scrollProgress"></div>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<!-- ================= NAV ================= -->
+<header class="nav-wrap">
+    <nav class="nav" id="nav">
+        <a href="./index.html" class="brand">
+            <span class="brand-mark">YA</span>
+            <span class="brand-name">Yousef <b>Ahmed</b></span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#problem">Problem</a></li>
+            <li><a href="#solution">Solution</a></li>
+            <li><a href="#demo">Demo</a></li>
+            <li><a href="#results">Results</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><i class="bi bi-moon-stars"></i></button>
+            <a href="./index.html#projects" class="btn btn-dark btn-sm nav-cta"><i class="bi bi-arrow-left"></i> All Projects</a>
+            <button class="icon-btn menu-btn" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="case-hero">
+    <div class="container">
+        <a href="./index.html#projects" class="back-link reveal"><i class="bi bi-arrow-left"></i> Back to projects</a>
+
+        <div class="case-hero-grid">
+            <div>
+                <span class="eyebrow-pill reveal"><span class="pulse"></span> Arabic Call Analysis · In Production</span>
+                <h1 class="case-title reveal">
+                    <span class="muted-ink">Audio</span>
+                    <span>Intelligence</span>
+                    <span class="accent-ink">Platform.</span>
+                </h1>
+                <p class="case-lede reveal">
+                    Upload an Arabic call recording and get back who spoke, what they said, how they felt, and a
+                    manager's summary, as a web page and a downloadable report. It runs on the cloud when available
+                    and falls back to local models, so it keeps working offline.
+                </p>
+                <div class="hero-ctas reveal">
+                    <a href="#demo" class="btn btn-dark magnetic"><i class="bi bi-play-fill"></i> Watch the Demo</a>
+                    <a href="#solution" class="btn btn-ghost magnetic"><i class="bi bi-diagram-3"></i> See the Pipeline</a>
+                </div>
+            </div>
+
+            <div class="case-hero-visual reveal">
+                <div class="mi-hero-card audio-hero">
+                    <div class="frame-bar"><i></i><i></i><i></i><span>call-analysis</span></div>
+                    <div class="ah-body">
+                        <div class="wave" aria-hidden="true">
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+                        <div class="ah-line emp"><span class="spk">Employee</span><p dir="rtl" lang="ar">أهلاً بحضرتك، أقدر أساعدك إزاي؟</p></div>
+                        <div class="ah-line cus"><span class="spk">Customer</span><p dir="rtl" lang="ar">عايز أطلب نفس الأوردر بتاع الشهر اللي فات</p></div>
+                        <div class="ah-tags">
+                            <span class="sent pos"><i class="bi bi-emoji-smile"></i> Positive</span>
+                            <span><i class="bi bi-people"></i> 2 speakers</span>
+                            <span><i class="bi bi-file-earmark-pdf"></i> Report ready</span>
+                        </div>
+                    </div>
+                    <span class="float-chip chip-a">Whisper</span>
+                    <span class="float-chip chip-b">pyannote</span>
+                    <span class="float-chip chip-c">MARBERT</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="meta-strip reveal">
+            <div><small>Type</small><span>Speech AI · NLP platform</span></div>
+            <div><small>Context</small><span>Internship · Akhnaton, Digital Transformation</span></div>
+            <div><small>Language</small><span>Arabic call recordings</span></div>
+            <div><small>Status</small><span>Deployed in production</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= PROBLEM ================= -->
+<section id="problem" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">01 — The Problem</span>
+            <h2 class="section-title">Listening, understanding and writing, <span class="accent-ink">all at once.</span></h2>
+            <p class="section-sub">Orders were taken by phone and written down by hand, and nobody could measure how customers actually felt.</p>
+        </div>
+
+        <div class="problem-grid">
+            <div class="problem-card reveal">
+                <span class="p-num">01</span>
+                <i class="bi bi-telephone"></i>
+                <h4>Manual order-taking</h4>
+                <p>Orders were written down by hand during phone calls.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">02</span>
+                <i class="bi bi-headset"></i>
+                <h4>Too much at once</h4>
+                <p>Employees had to listen, understand and write simultaneously.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">03</span>
+                <i class="bi bi-exclamation-triangle"></i>
+                <h4>Errors &amp; missing info</h4>
+                <p>Mistakes and missing details led to incorrect orders.</p>
+            </div>
+            <div class="problem-card reveal">
+                <span class="p-num">04</span>
+                <i class="bi bi-emoji-neutral"></i>
+                <h4>Invisible sentiment</h4>
+                <p>Customer satisfaction and sentiment were difficult to track manually.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= SOLUTION & ARCHITECTURE ================= -->
+<section id="solution" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">02 — Solution &amp; Architecture</span>
+            <h2 class="section-title">The call does the paperwork <span class="accent-ink">by itself.</span></h2>
+            <p class="section-sub">Every manual step became an automated one, from the recording to a finished report.</p>
+        </div>
+
+        <div class="shift-grid">
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-headset"></i> Listening and typing by hand</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-soundwave"></i></div>
+                <h4>Calls become text</h4>
+                <p>Speech-to-text automatically converts the whole call into a transcript.</p>
+            </article>
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-question-circle"></i> Who said what?</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-people"></i></div>
+                <h4>Speakers separated</h4>
+                <p>Speaker diarization tells the customer and the employee apart.</p>
+            </article>
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-clipboard"></i> Order details written manually</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-card-checklist"></i></div>
+                <h4>Details extracted</h4>
+                <p>The conversation and order details are pulled out automatically into a summary with action items.</p>
+            </article>
+            <article class="shift-card reveal">
+                <div class="shift-from"><i class="bi bi-emoji-neutral"></i> Sentiment reviewed by hand</div>
+                <div class="shift-arrow"><span></span><i class="bi bi-arrow-down"></i></div>
+                <div class="shift-icon"><i class="bi bi-emoji-smile"></i></div>
+                <h4>Sentiment detected</h4>
+                <p>Each call is classified <b class="s-pos">Positive</b>, <b class="s-neg">Negative</b> or <b class="s-neu">Neutral</b>.</p>
+            </article>
+        </div>
+
+        <div class="outcome-banner reveal">
+            <i class="bi bi-graph-up-arrow"></i>
+            <p>The result: fewer human errors, and a process that's <b>faster, easier and more accurate</b>.</p>
+        </div>
+
+        <!-- Pipeline -->
+        <div class="sub-head reveal">
+            <h3>How it's built</h3>
+            <span class="line-fill"></span>
+        </div>
+
+        <div class="audio-arch reveal">
+            <div class="ap-legend">
+                <span><i class="lg cloud"></i> Cloud</span>
+                <span><i class="lg gpu"></i> Local GPU</span>
+                <span><i class="lg local"></i> Local, always</span>
+                <span><i class="lg io"></i> Input / output</span>
+            </div>
+
+            <div class="ap-center"><div class="ap-box io"><i class="bi bi-file-earmark-music"></i><b>Audio file</b><small>Any length, any format</small></div></div>
+            <div class="aa-down short"><span></span></div>
+            <div class="ap-center"><div class="ap-box io"><i class="bi bi-funnel"></i><b>Validate + ffmpeg</b><small>16 kHz PCM, plus a 32 kbps MP3 for upload</small></div></div>
+            <div class="aa-down short"><span></span></div>
+            <div class="ap-center"><div class="ap-box router"><i class="bi bi-signpost-split"></i><b>HybridSTT router</b><small>Picks a path, falls back on failure</small></div></div>
+
+            <div class="ap-split">
+                <div class="ap-branch">
+                    <span class="ap-branch-label">Primary</span>
+                    <div class="ap-box cloud"><i class="bi bi-cloud"></i><b>OpenAI cloud</b><small><code>gpt-4o-transcribe-diarize</code> · transcript + speakers in one call</small></div>
+                </div>
+                <div class="ap-branch">
+                    <span class="ap-branch-label">Fallback · works offline</span>
+                    <div class="ap-box gpu"><i class="bi bi-gpu-card"></i><b>faster-whisper</b><small><code>large-v3-turbo</code> on GPU · word timings</small></div>
+                    <div class="aa-down tiny"><span></span></div>
+                    <div class="ap-box gpu"><i class="bi bi-people"></i><b>pyannote diarization</b><small>Who spoke when</small></div>
+                    <div class="aa-down tiny"><span></span></div>
+                    <div class="ap-box gpu"><i class="bi bi-link-45deg"></i><b>Word-to-speaker align</b><small>Smooth runs, merge strays</small></div>
+                </div>
+            </div>
+
+            <div class="ap-merge"><span></span></div>
+            <div class="ap-center"><div class="ap-box local"><i class="bi bi-emoji-smile"></i><b>MARBERT sentiment</b><small>Always local, never uploaded</small></div></div>
+            <div class="aa-down short"><span></span></div>
+            <div class="ap-center"><div class="ap-box cloud"><i class="bi bi-stars"></i><b>Summary agent</b><small><code>gpt-4o-mini</code> · optional</small></div></div>
+            <div class="aa-down short"><span></span></div>
+            <div class="ap-center"><div class="ap-box io wide"><i class="bi bi-file-earmark-arrow-down"></i><b>PDF · JSON · CSV · Markdown</b><small>The web UI offers the PDF report</small></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= DEMO ================= -->
+<section id="demo" class="section">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">03 — Demo</span>
+            <h2 class="section-title">Hear it, <span class="accent-ink">then read it.</span></h2>
+            <p class="section-sub">A full walkthrough, from uploading a call to the finished report. Turn your sound on, since this one has audio.</p>
+        </div>
+
+        <div class="demo-video reveal">
+            <div class="live-frame">
+                <div class="frame-bar"><i></i><i></i><i></i><span>Full walkthrough</span><span class="sound-badge"><i class="bi bi-volume-up-fill"></i> With sound</span></div>
+                <div class="frame-body sound-video" role="button" tabindex="0" aria-label="Play the Audio Intelligence Platform demo with sound">
+                    <video src="./linkedin.mp4" poster="./images/posters/audio-demo.jpg" playsinline preload="none"></video>
+                    <span class="sound-start"><i class="bi bi-play-fill"></i><span>Play with sound</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-points">
+            <div class="dp reveal"><i class="bi bi-cloud-arrow-up"></i><b>Upload</b><span>Any length, any format</span></div>
+            <div class="dp reveal"><i class="bi bi-chat-left-text"></i><b>Transcript</b><span>Waveform player with synced text</span></div>
+            <div class="dp reveal"><i class="bi bi-people"></i><b>Speakers</b><span>Customer and employee separated</span></div>
+            <div class="dp reveal"><i class="bi bi-emoji-smile"></i><b>Sentiment</b><span>Positive, negative or neutral</span></div>
+            <div class="dp reveal"><i class="bi bi-file-earmark-pdf"></i><b>Report</b><span>Arabic PDF with proper RTL layout</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="results" class="section section-tint">
+    <div class="container">
+        <div class="section-head reveal">
+            <span class="eyebrow">04 — Results</span>
+            <h2 class="section-title">Six models, <span class="accent-ink">one reliable pipeline.</span></h2>
+        </div>
+
+        <div class="case-kpis results-kpis">
+            <div class="kpi-tile dark reveal"><b><span class="counter" data-to="6">0</span></b><span>AI models orchestrated, 4 of them local</span></div>
+            <div class="kpi-tile reveal"><b><span class="counter" data-to="131">0</span></b><span>Regression tests</span></div>
+            <div class="kpi-tile reveal"><b><span class="counter" data-to="0.3" data-decimals="1" data-suffix=" s">0</span></b><span>Local sentiment per call</span></div>
+            <div class="kpi-tile reveal"><b>Hybrid</b><span>Cloud speech-to-text with an offline fallback</span></div>
+            <div class="kpi-tile reveal"><b><span class="counter" data-to="4">0</span></b><span>Export formats: PDF, JSON, CSV, Markdown</span></div>
+            <div class="kpi-tile reveal"><b>RTL</b><span>Arabic PDF reports with correct letter joining</span></div>
+        </div>
+
+        <div class="lf-grid">
+            <div class="lf-card reveal">
+                <h4><i class="bi bi-shield-check"></i> Built to be trusted</h4>
+                <ul>
+                    <li>Sentiment always runs locally, so call audio is never uploaded for it</li>
+                    <li>Automatic fallback to local models keeps the app fully working offline</li>
+                    <li>A credential-scanning pre-commit hook keeps secrets out of the code</li>
+                    <li>Continuous integration runs the test suite on every change</li>
+                </ul>
+            </div>
+            <div class="lf-card dark reveal">
+                <h4><i class="bi bi-stars"></i> Built for managers</h4>
+                <ul>
+                    <li>An LLM agent writes executive summaries and action items</li>
+                    <li>The PDF handles Arabic letter joining and right-to-left layout</li>
+                    <li>A waveform player with a transcript synced to the audio</li>
+                    <li>Ships as a CPU-only Docker image for easy deployment</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tech-row reveal">
+            <span class="tech-label">Built with</span>
+            <div class="tags big"><span>Python</span><span>FastAPI</span><span>OpenAI API</span><span>faster-whisper</span><span>pyannote</span><span>MARBERT</span><span>Transformers</span><span>ffmpeg</span><span>Docker</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= NEXT ================= -->
+<section class="section next-section">
+    <div class="container next-pair">
+        <a href="./smart-sales-assistant.html" class="next-card light reveal">
+            <span class="eyebrow">Previous project</span>
+            <h2>Smart Sales</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-left"></i></span>
+        </a>
+        <a href="./market-intelligence.html" class="next-card reveal">
+            <span class="eyebrow light">Next project</span>
+            <h2>Market Intelligence</h2>
+            <span class="round-arrow big"><i class="bi bi-arrow-right"></i></span>
+        </a>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <a href="./index.html" class="brand"><span class="brand-mark">YA</span><span class="brand-name">Yousef <b>Ahmed</b></span></a>
+        <p>AI Engineer · Machine Learning · Computer Vision · NLP</p>
+        <small>© <span id="year">2026</span> Yousef Ahmed. All rights reserved.</small>
+    </div>
+</footer>
+
+<button class="fab-top" id="toTop" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+<script src="./js/script.js?v=202611270414"></script>
+</body>
+</html>
