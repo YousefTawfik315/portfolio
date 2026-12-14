@@ -459,6 +459,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .mock-kpis small { display: block; font-size: .7rem; color: var(--soft-ink); }
 .mock-kpis b { font-family: var(--display); font-size: 1.3rem; color: var(--accent-ink); }
 .mock-bars {
+    min-height: 120px;
     flex: 1; display: flex; align-items: flex-end; gap: 10px;
     background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 1rem;
 }
@@ -576,7 +577,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
     display: grid; place-items: center; background: #f4f5f3; color: var(--green); font-size: 1.1rem;
 }
 .contact-item small { display: block; font-size: .74rem; color: rgba(244,245,243,.6); }
-.contact-item span { font-weight: 600; font-size: .95rem; word-break: break-all; }
+.contact-item span { font-weight: 600; font-size: .95rem; overflow-wrap: anywhere; }
+.contact-item > div { min-width: 0; }
 .contact-star { position: absolute; right: -30px; bottom: -90px; font-size: 9rem; opacity: .08; pointer-events: none; z-index: -1; }
 
 /* ---------- Footer ---------- */
@@ -682,6 +684,8 @@ body.leaving { animation: pageOut .3s ease both; }
     .flow-link { width: 16px; }
     .brand-name { display: none; }
     .footer-inner { flex-direction: column; text-align: center; }
+    .contact-item { padding: .85rem .9rem; gap: .75rem; }
+    .contact-item span { font-size: .84rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
